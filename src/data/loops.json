@@ -1,0 +1,80 @@
+[
+  {
+    "id": "loop_veg_hostel",
+    "title": "3-Day Veg Hostel Loop",
+    "subtitle": "Uses 1x 200g Paneer + 1x 400g Curd + 1x Coriander bunch with zero leftovers",
+    "diet": "veg",
+    "minGear": "induction",
+    "requiresFridge": true,
+    "sharedPacksNote": "1 Paneer pack (200g) splits across Day 1 & Day 2; 1 Curd pouch (400g) splits across Day 1 & Day 3.",
+    "days": [
+      {
+        "day": 1,
+        "label": "Day 1",
+        "recipeIds": ["sattu_curd_chaas_bowl", "paneer_besan_chilla"]
+      },
+      {
+        "day": 2,
+        "label": "Day 2",
+        "recipeIds": ["soya_bhurji_poha", "moong_dal_khichdi_paneer"]
+      },
+      {
+        "day": 3,
+        "label": "Day 3",
+        "recipeIds": ["sattu_curd_chaas_bowl", "soya_chilli_rice"]
+      }
+    ]
+  },
+  {
+    "id": "loop_egg_induction",
+    "title": "3-Day Eggetarian Induction Loop",
+    "subtitle": "Finishes 1x 6-Egg tray + 1x 400g Curd + 1x Coriander bunch in 72 hours",
+    "diet": "egg",
+    "minGear": "induction",
+    "requiresFridge": true,
+    "sharedPacksNote": "Eggs (4 + 3 = 7, or adjust 3+3 from one 6-pack) + 1 Curd pouch (400g) split across Day 1 & Day 3.",
+    "days": [
+      {
+        "day": 1,
+        "label": "Day 1",
+        "recipeIds": ["sattu_curd_chaas_bowl", "egg_bhurji_roti"]
+      },
+      {
+        "day": 2,
+        "label": "Day 2",
+        "recipeIds": ["soya_bhurji_poha", "egg_curd_rice_bowl"]
+      },
+      {
+        "day": 3,
+        "label": "Day 3",
+        "recipeIds": ["kettle_oats_milk_whey", "soya_chilli_rice"]
+      }
+    ]
+  },
+  {
+    "id": "loop_nonveg_bachelor",
+    "title": "3-Day Non-Veg Bachelor Loop",
+    "subtitle": "Consumes 1x 500g Chicken Breast + 1x 400g Curd + 1x 6-Egg tray cleanly",
+    "diet": "non_veg",
+    "minGear": "induction",
+    "requiresFridge": true,
+    "sharedPacksNote": "500g Chicken Breast splits into 165g + 170g + 165g across 3 days so nothing sits past Day 3.",
+    "days": [
+      {
+        "day": 1,
+        "label": "Day 1",
+        "recipeIds": ["kettle_oats_milk_whey", "tawa_chicken_curd_rice"]
+      },
+      {
+        "day": 2,
+        "label": "Day 2",
+        "recipeIds": ["sattu_curd_chaas_bowl", "chicken_egg_tiffin_wrap"]
+      },
+      {
+        "day": 3,
+        "label": "Day 3",
+        "recipeIds": ["egg_bhurji_roti", "tawa_chicken_curd_rice"]
+      }
+    ]
+  }
+]

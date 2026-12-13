@@ -1,0 +1,38 @@
+[
+  {
+    "id": "quick_egg",
+    "label": "1 Boiled Egg",
+    "ingredientId": "egg_whole",
+    "rawGrams": 50
+  },
+  {
+    "id": "quick_milk",
+    "label": "1 Glass Milk",
+    "ingredientId": "toned_milk",
+    "rawGrams": 250
+  },
+  {
+    "id": "quick_curd",
+    "label": "1 Katori Curd",
+    "ingredientId": "curd_toned",
+    "rawGrams": 150
+  },
+  {
+    "id": "quick_whey",
+    "label": "1 Scoop Whey",
+    "ingredientId": "whey_concentrate",
+    "rawGrams": 32
+  },
+  {
+    "id": "quick_roti",
+    "label": "2 Rotis",
+    "ingredientId": "atta_roti",
+    "rawGrams": 60
+  },
+  {
+    "id": "quick_banana",
+    "label": "1 Banana",
+    "ingredientId": "banana",
+    "rawGrams": 100
+  }
+]

@@ -1,0 +1,418 @@
+[
+  {
+    "id": "soya_bhurji_poha",
+    "title": "Soya Keema Poha",
+    "subtitle": "High-protein hostel upgrade to regular kanda poha",
+    "slots": ["Breakfast", "Tiffin"],
+    "diet": "veg",
+    "jainSafe": true,
+    "jainNote": "Skip onion; add extra tomato or capsicum.",
+    "minGear": "induction",
+    "requiresFridge": false,
+    "activeTimeMin": { "beginner": 14, "fast": 8 },
+    "passiveTimeMin": 10,
+    "vessels": ["1 kadhai/pan", "1 soaking bowl", "1 strainer"],
+    "ingredients": [
+      { "ingredientId": "soya_chunks", "rawGrams": 45, "displayMeasure": "1 small cup dry" },
+      { "ingredientId": "poha", "rawGrams": 70, "displayMeasure": "1 cup dry" },
+      { "ingredientId": "peanuts", "rawGrams": 20, "displayMeasure": "1.5 tbsp" },
+      { "ingredientId": "onion", "rawGrams": 60, "displayMeasure": "1 small", "optional": true },
+      { "ingredientId": "coriander", "rawGrams": 15, "displayMeasure": "1 handful", "optional": true },
+      { "ingredientId": "cooking_oil", "rawGrams": 8, "displayMeasure": "1.5 tsp" },
+      { "ingredientId": "basic_spices", "rawGrams": 5, "displayMeasure": "haldi, jeera, salt" }
+    ],
+    "swaps": [
+      { "fromId": "peanuts", "toId": "roasted_chana", "toGrams": 25, "note": "Lower fat, extra crunch" }
+    ],
+    "steps": [
+      "Soak soya chunks in hot water for 10 min, squeeze dry, and chop/mince roughly.",
+      "Rinse poha in a strainer and let it soften for 3 min (do not soak in water).",
+      "Heat oil in kadhai, crackle jeera, roast peanuts, and sauté chopped onion for 3 min.",
+      "Add minced soya, haldi, and salt; stir-fry 3 min. Fold in poha, steam 2 min, top with coriander."
+    ]
+  },
+  {
+    "id": "paneer_besan_chilla",
+    "title": "Paneer-Stuffed Besan Chilla",
+    "subtitle": "Crisp protein-packed savoury crepes without wheat",
+    "slots": ["Breakfast", "Lunch", "Tiffin"],
+    "diet": "veg",
+    "jainSafe": true,
+    "jainNote": "Skip onion; grate paneer with jeera, dhaniya, and mirch.",
+    "minGear": "induction",
+    "requiresFridge": true,
+    "activeTimeMin": { "beginner": 15, "fast": 9 },
+    "passiveTimeMin": 5,
+    "vessels": ["1 tawa/non-stick pan", "1 mixing bowl", "1 small grater"],
+    "ingredients": [
+      { "ingredientId": "besan", "rawGrams": 75, "displayMeasure": "2/3 cup" },
+      { "ingredientId": "paneer", "rawGrams": 100, "displayMeasure": "1/2 pack (100g)" },
+      { "ingredientId": "onion", "rawGrams": 50, "displayMeasure": "1 small", "optional": true },
+      { "ingredientId": "coriander", "rawGrams": 15, "displayMeasure": "1 handful", "optional": true },
+      { "ingredientId": "cooking_oil", "rawGrams": 8, "displayMeasure": "1.5 tsp" },
+      { "ingredientId": "basic_spices", "rawGrams": 5, "displayMeasure": "ajwain, haldi, salt" }
+    ],
+    "swaps": [
+      { "fromId": "paneer", "toId": "soya_chunks", "toGrams": 40, "note": "Saves ~₹35 per meal & cuts fat" }
+    ],
+    "steps": [
+      "Whisk besan, water, haldi, ajwain, and salt into a pouring batter; rest 5 min.",
+      "Crumble paneer with chopped onion, coriander, and salt.",
+      "Pour batter onto a greased hot tawa into 2 medium chillas, cook 2 min per side.",
+      "Spoon paneer filling in the center, fold, and serve hot."
+    ]
+  },
+  {
+    "id": "sattu_curd_chaas_bowl",
+    "title": "No-Cook Sattu Dahi Power Bowl",
+    "subtitle": "Zero-stove hostel protein fix in under 4 minutes",
+    "slots": ["Breakfast", "Pre/Post Workout", "No-Cook"],
+    "diet": "jain",
+    "jainSafe": true,
+    "minGear": "no_cook",
+    "requiresFridge": true,
+    "activeTimeMin": { "beginner": 4, "fast": 2 },
+    "passiveTimeMin": 0,
+    "vessels": ["1 deep bowl", "1 spoon"],
+    "ingredients": [
+      { "ingredientId": "sattu", "rawGrams": 45, "displayMeasure": "3 tbsp heaped" },
+      { "ingredientId": "curd_toned", "rawGrams": 200, "displayMeasure": "1/2 pouch (200g)" },
+      { "ingredientId": "roasted_chana", "rawGrams": 25, "displayMeasure": "1 small handful" },
+      { "ingredientId": "coriander", "rawGrams": 10, "displayMeasure": "2 sprigs", "optional": true },
+      { "ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "bhuna jeera, kala namak" }
+    ],
+    "swaps": [
+      { "fromId": "sattu", "toId": "whey_concentrate", "toGrams": 32, "note": "Doubles protein if you keep whey" }
+    ],
+    "steps": [
+      "Whisk curd with 3–4 tbsp water, bhuna jeera, and kala namak until smooth.",
+      "Stir in sattu gradually so no lumps form.",
+      "Top with crushed roasted chana and chopped coriander; eat immediately."
+    ]
+  },
+  {
+    "id": "kettle_oats_milk_whey",
+    "title": "Kettle Masala-Free Oats & Whey",
+    "subtitle": "Dorm-room/kettle-friendly sweet protein oats",
+    "slots": ["Breakfast", "Pre/Post Workout", "No-Cook"],
+    "diet": "jain",
+    "jainSafe": true,
+    "minGear": "no_cook",
+    "requiresFridge": true,
+    "activeTimeMin": { "beginner": 5, "fast": 3 },
+    "passiveTimeMin": 5,
+    "vessels": ["1 mug/bowl", "1 spoon"],
+    "ingredients": [
+      { "ingredientId": "oats", "rawGrams": 50, "displayMeasure": "1/2 cup" },
+      { "ingredientId": "toned_milk", "rawGrams": 250, "displayMeasure": "1 glass (250ml)" },
+      { "ingredientId": "whey_concentrate", "rawGrams": 32, "displayMeasure": "1 scoop" },
+      { "ingredientId": "banana", "rawGrams": 100, "displayMeasure": "1 medium" },
+      { "ingredientId": "peanuts", "rawGrams": 15, "displayMeasure": "1 tbsp" }
+    ],
+    "swaps": [
+      { "fromId": "whey_concentrate", "toId": "sattu", "toGrams": 40, "note": "No-whey budget swap (saves ~₹48)" }
+    ],
+    "steps": [
+      "Boil 150ml water in a kettle and pour over oats in a bowl; cover 5 min (or soak in cold milk).",
+      "Let cool slightly so whey doesn't clump, then stir in milk and 1 scoop whey.",
+      "Top with sliced banana and crushed peanuts."
+    ]
+  },
+  {
+    "id": "moong_dal_khichdi_paneer",
+    "title": "One-Pot Moong Dal & Paneer Khichdi",
+    "subtitle": "Comfort cooker meal with real protein density",
+    "slots": ["Lunch", "Dinner"],
+    "diet": "jain",
+    "jainSafe": true,
+    "minGear": "full_stove",
+    "requiresFridge": true,
+    "activeTimeMin": { "beginner": 12, "fast": 7 },
+    "passiveTimeMin": 15,
+    "vessels": ["1 pressure cooker", "1 knife + board"],
+    "ingredients": [
+      { "ingredientId": "moong_dal_yellow", "rawGrams": 75, "displayMeasure": "1/3 cup raw" },
+      { "ingredientId": "rice_raw", "rawGrams": 50, "displayMeasure": "1/4 cup raw" },
+      { "ingredientId": "paneer", "rawGrams": 100, "displayMeasure": "1/2 pack cubes" },
+      { "ingredientId": "tomato", "rawGrams": 80, "displayMeasure": "1 medium" },
+      { "ingredientId": "ghee", "rawGrams": 5, "displayMeasure": "1 tsp" },
+      { "ingredientId": "basic_spices", "rawGrams": 5, "displayMeasure": "jeera, haldi, salt" }
+    ],
+    "swaps": [
+      { "fromId": "paneer", "toId": "soya_chunks", "toGrams": 45, "note": "No-fridge friendly & ₹34 cheaper" }
+    ],
+    "steps": [
+      "Wash moong dal and rice together twice.",
+      "In the cooker, heat ghee, crackle jeera, sauté chopped tomato with haldi and salt for 2 min.",
+      "Add dal, rice, and 3 cups water; pressure cook for 3 whistles (12–15 min).",
+      "Fold in cubed paneer into the hot khichdi, cover 2 min to warm through, and serve."
+    ]
+  },
+  {
+    "id": "egg_bhurji_roti",
+    "title": "4-Egg Masala Bhurji & 2 Rotis",
+    "subtitle": "Fastest 10-minute bachelor dinner on 1 burner",
+    "slots": ["Breakfast", "Lunch", "Dinner"],
+    "diet": "egg",
+    "jainSafe": false,
+    "minGear": "induction",
+    "requiresFridge": false,
+    "activeTimeMin": { "beginner": 14, "fast": 8 },
+    "passiveTimeMin": 0,
+    "vessels": ["1 frying pan", "1 bowl + fork", "1 tawa (if making rotis)"],
+    "ingredients": [
+      { "ingredientId": "egg_whole", "rawGrams": 200, "displayMeasure": "4 whole eggs" },
+      { "ingredientId": "atta_roti", "rawGrams": 60, "displayMeasure": "2 rotis (60g atta)" },
+      { "ingredientId": "onion", "rawGrams": 70, "displayMeasure": "1 medium" },
+      { "ingredientId": "tomato", "rawGrams": 70, "displayMeasure": "1 small" },
+      { "ingredientId": "coriander", "rawGrams": 15, "displayMeasure": "1 handful", "optional": true },
+      { "ingredientId": "cooking_oil", "rawGrams": 8, "displayMeasure": "1.5 tsp" },
+      { "ingredientId": "basic_spices", "rawGrams": 5, "displayMeasure": "haldi, mirch, salt" }
+    ],
+    "swaps": [
+      { "fromId": "atta_roti", "toId": "poha", "toGrams": 60, "note": "Skip rolling rotis; serve with quick poha" }
+    ],
+    "steps": [
+      "Heat oil in pan, sauté chopped onion 3 min until translucent, then add tomato and spices for 2 min.",
+      "Crack 4 eggs directly into the pan (or whisk in a bowl) and scramble on medium-low for 3 min.",
+      "Finish with chopped coriander and serve with 2 warm rotis."
+    ]
+  },
+  {
+    "id": "egg_curd_rice_bowl",
+    "title": "Boiled Egg & Curd Tadka Rice",
+    "subtitle": "Zero-effort gut-friendly lunch with 3 eggs",
+    "slots": ["Lunch", "Dinner", "Tiffin"],
+    "diet": "egg",
+    "jainSafe": false,
+    "minGear": "induction",
+    "requiresFridge": true,
+    "activeTimeMin": { "beginner": 10, "fast": 6 },
+    "passiveTimeMin": 12,
+    "vessels": ["1 saucepan/pot", "1 mixing bowl"],
+    "ingredients": [
+      { "ingredientId": "egg_whole", "rawGrams": 150, "displayMeasure": "3 boiled eggs" },
+      { "ingredientId": "rice_raw", "rawGrams": 75, "displayMeasure": "1/2 cup raw" },
+      { "ingredientId": "curd_toned", "rawGrams": 200, "displayMeasure": "1/2 pouch (200g)" },
+      { "ingredientId": "coriander", "rawGrams": 15, "displayMeasure": "1 handful", "optional": true },
+      { "ingredientId": "cooking_oil", "rawGrams": 5, "displayMeasure": "1 tsp" },
+      { "ingredientId": "basic_spices", "rawGrams": 4, "displayMeasure": "rai, jeera, salt" }
+    ],
+    "swaps": [
+      { "fromId": "egg_whole", "toId": "paneer", "toGrams": 100, "note": "Veg swap with pan-seared paneer cubes" }
+    ],
+    "steps": [
+      "Boil rice in a pot (or cooker) until soft; cool slightly for 3 min.",
+      "Hard-boil 3 eggs in salted water for 10 min, peel, and halve.",
+      "Mix cooled rice with curd, salt, and coriander; temper 1 tsp oil with rai/jeera and pour over.",
+      "Top with halved boiled eggs and black pepper."
+    ]
+  },
+  {
+    "id": "soya_chilli_rice",
+    "title": "Desi Chilli Soya & Rice Bowl",
+    "subtitle": "Cheapest ₹/g protein meal without needing a fridge",
+    "slots": ["Lunch", "Dinner", "Pre/Post Workout"],
+    "diet": "veg",
+    "jainSafe": true,
+    "jainNote": "Skip onion; use capsicum, tomato, and jeera.",
+    "minGear": "induction",
+    "requiresFridge": false,
+    "activeTimeMin": { "beginner": 15, "fast": 9 },
+    "passiveTimeMin": 12,
+    "vessels": ["1 kadhai", "1 rice pot/cooker", "1 soaking bowl"],
+    "ingredients": [
+      { "ingredientId": "soya_chunks", "rawGrams": 60, "displayMeasure": "1.2 cups dry" },
+      { "ingredientId": "rice_raw", "rawGrams": 70, "displayMeasure": "1/2 cup raw" },
+      { "ingredientId": "capsicum", "rawGrams": 80, "displayMeasure": "1 small" },
+      { "ingredientId": "onion", "rawGrams": 70, "displayMeasure": "1 medium", "optional": true },
+      { "ingredientId": "tomato", "rawGrams": 70, "displayMeasure": "1 small" },
+      { "ingredientId": "cooking_oil", "rawGrams": 8, "displayMeasure": "1.5 tsp" },
+      { "ingredientId": "basic_spices", "rawGrams": 5, "displayMeasure": "mirch, haldi, salt" }
+    ],
+    "swaps": [
+      { "fromId": "soya_chunks", "toId": "chicken_breast", "toGrams": 150, "note": "Non-veg swap if you have a fridge" }
+    ],
+    "steps": [
+      "Boil rice separately. Soak soya chunks in hot water 10 min, then squeeze completely dry.",
+      "Heat oil in kadhai, sear squeezed soya chunks on high for 3 min until edges crisp.",
+      "Toss in diced onion, capsicum, tomato, mirch, and salt; stir-fry 4 min.",
+      "Serve hot over steamed rice."
+    ]
+  },
+  {
+    "id": "tawa_chicken_curd_rice",
+    "title": "Dahi-Marinated Tawa Chicken & Rice",
+    "subtitle": "High-protein 42g+ bachelor staple with minimal oil",
+    "slots": ["Lunch", "Dinner", "Pre/Post Workout"],
+    "diet": "non_veg",
+    "jainSafe": false,
+    "minGear": "induction",
+    "requiresFridge": true,
+    "activeTimeMin": { "beginner": 16, "fast": 10 },
+    "passiveTimeMin": 15,
+    "vessels": ["1 pan/tawa", "1 rice pot", "1 marination bowl"],
+    "ingredients": [
+      { "ingredientId": "chicken_breast", "rawGrams": 165, "displayMeasure": "1/3 pack (165g)" },
+      { "ingredientId": "curd_toned", "rawGrams": 100, "displayMeasure": "2/3 katori" },
+      { "ingredientId": "rice_raw", "rawGrams": 75, "displayMeasure": "1/2 cup raw" },
+      { "ingredientId": "onion", "rawGrams": 60, "displayMeasure": "1 small" },
+      { "ingredientId": "cooking_oil", "rawGrams": 6, "displayMeasure": "1 tsp" },
+      { "ingredientId": "basic_spices", "rawGrams": 6, "displayMeasure": "haldi, mirch, jeera, salt" }
+    ],
+    "swaps": [
+      { "fromId": "chicken_breast", "toId": "paneer", "toGrams": 150, "note": "Veg tawa paneer tikka swap" }
+    ],
+    "steps": [
+      "Cut chicken breast into bite-sized strips; mix with curd, haldi, mirch, and salt. Rest 15 min.",
+      "Start boiling rice in a pot.",
+      "Heat 1 tsp oil in a pan, lay chicken pieces flat, cook 4 min per side until charred and cooked through.",
+      "Toss sliced onions in the remaining pan masala for 1 min and serve with rice."
+    ]
+  },
+  {
+    "id": "chicken_egg_tiffin_wrap",
+    "title": "Chicken & Egg Roti Roll",
+    "subtitle": "Portable 45g protein tiffin for college or office",
+    "slots": ["Lunch", "Tiffin", "Pre/Post Workout"],
+    "diet": "non_veg",
+    "jainSafe": false,
+    "minGear": "induction",
+    "requiresFridge": true,
+    "activeTimeMin": { "beginner": 16, "fast": 10 },
+    "passiveTimeMin": 0,
+    "vessels": ["1 tawa/pan", "1 mixing bowl"],
+    "ingredients": [
+      { "ingredientId": "chicken_breast", "rawGrams": 170, "displayMeasure": "1/3 pack (170g)" },
+      { "ingredientId": "egg_whole", "rawGrams": 50, "displayMeasure": "1 egg" },
+      { "ingredientId": "atta_roti", "rawGrams": 60, "displayMeasure": "2 rotis (60g atta)" },
+      { "ingredientId": "capsicum", "rawGrams": 60, "displayMeasure": "1/2 capsicum" },
+      { "ingredientId": "onion", "rawGrams": 50, "displayMeasure": "1 small" },
+      { "ingredientId": "cooking_oil", "rawGrams": 8, "displayMeasure": "1.5 tsp" },
+      { "ingredientId": "basic_spices", "rawGrams": 5, "displayMeasure": "mirch, jeera, salt" }
+    ],
+    "swaps": [
+      { "fromId": "chicken_breast", "toId": "paneer", "toGrams": 120, "note": "Makes an egg-paneer kathi roll" }
+    ],
+    "steps": [
+      "Pan-sear diced chicken with spices and sliced capsicum in 1 tsp oil for 6–7 min; set aside.",
+      "Whisk 1 egg with salt, pour onto tawa, and press a warm roti onto it to set (1 min).",
+      "Load chicken, capsicum, and raw sliced onion onto the egg side, roll tight, and wrap in foil."
+    ]
+  },
+  {
+    "id": "tawa_rohu_fish_rice",
+    "title": "Tawa Masala Rohu & Rice",
+    "subtitle": "Fast 10-min coastal/river fish fry with ~36g protein",
+    "slots": ["Lunch", "Dinner"],
+    "diet": "non_veg",
+    "jainSafe": false,
+    "minGear": "induction",
+    "requiresFridge": true,
+    "activeTimeMin": { "beginner": 14, "fast": 9 },
+    "passiveTimeMin": 10,
+    "vessels": ["1 tawa/pan", "1 rice pot", "1 marination plate"],
+    "ingredients": [
+      { "ingredientId": "rohu_fish", "rawGrams": 160, "displayMeasure": "2 pieces (160g)" },
+      { "ingredientId": "rice_raw", "rawGrams": 70, "displayMeasure": "1/2 cup raw" },
+      { "ingredientId": "cooking_oil", "rawGrams": 8, "displayMeasure": "1.5 tsp mustard oil" },
+      { "ingredientId": "basic_spices", "rawGrams": 5, "displayMeasure": "haldi, mirch, salt" }
+    ],
+    "swaps": [
+      { "fromId": "rohu_fish", "toId": "chicken_breast", "toGrams": 150, "note": "If fish isn't fresh at your local market" }
+    ],
+    "steps": [
+      "Rub rohu pieces with haldi, mirch, and salt; rest 10 min while rice boils.",
+      "Heat mustard oil on a tawa until smoking slightly, then lower to medium.",
+      "Shallow-fry fish 4 min per side until crisp and flaky; serve hot with steamed rice."
+    ]
+  },
+  {
+    "id": "soya_chicken_keema_bowl",
+    "title": "Soya-Chicken Keema Masala",
+    "subtitle": "Budget booster: soya doubles volume & pushes ~42g protein",
+    "slots": ["Lunch", "Dinner", "Tiffin"],
+    "diet": "non_veg",
+    "jainSafe": false,
+    "minGear": "induction",
+    "requiresFridge": true,
+    "activeTimeMin": { "beginner": 16, "fast": 10 },
+    "passiveTimeMin": 10,
+    "vessels": ["1 kadhai/pan", "1 soaking bowl"],
+    "ingredients": [
+      { "ingredientId": "chicken_keema", "rawGrams": 120, "displayMeasure": "1/2 cup packed" },
+      { "ingredientId": "soya_chunks", "rawGrams": 30, "displayMeasure": "1/2 cup dry" },
+      { "ingredientId": "onion", "rawGrams": 70, "displayMeasure": "1 medium" },
+      { "ingredientId": "tomato", "rawGrams": 80, "displayMeasure": "1 medium" },
+      { "ingredientId": "atta_roti", "rawGrams": 60, "displayMeasure": "2 rotis (60g atta)" },
+      { "ingredientId": "cooking_oil", "rawGrams": 8, "displayMeasure": "1.5 tsp" },
+      { "ingredientId": "basic_spices", "rawGrams": 6, "displayMeasure": "haldi, mirch, jeera, salt" }
+    ],
+    "swaps": [
+      { "fromId": "atta_roti", "toId": "rice_raw", "toGrams": 70, "note": "Serve over steamed rice instead of rotis" }
+    ],
+    "steps": [
+      "Soak soya chunks in hot water 10 min, squeeze dry, and mince/chop finely.",
+      "Sauté chopped onion in oil 3 min, add tomato and spices, and cook 3 min.",
+      "Add chicken keema and minced soya; stir-fry on medium-high 6–7 min until cooked through. Serve with 2 rotis."
+    ]
+  },
+  {
+    "id": "cooker_chicken_thigh_pulao",
+    "title": "One-Pot Cooker Chicken Pulao",
+    "subtitle": "Single-vessel bachelor dinner with juicy curry-cut chicken",
+    "slots": ["Lunch", "Dinner"],
+    "diet": "non_veg",
+    "jainSafe": false,
+    "minGear": "full_stove",
+    "requiresFridge": true,
+    "activeTimeMin": { "beginner": 12, "fast": 7 },
+    "passiveTimeMin": 15,
+    "vessels": ["1 pressure cooker"],
+    "ingredients": [
+      { "ingredientId": "chicken_thigh", "rawGrams": 170, "displayMeasure": "2 pieces (170g)" },
+      { "ingredientId": "rice_raw", "rawGrams": 75, "displayMeasure": "1/2 cup raw" },
+      { "ingredientId": "curd_toned", "rawGrams": 75, "displayMeasure": "1/2 katori" },
+      { "ingredientId": "onion", "rawGrams": 70, "displayMeasure": "1 medium" },
+      { "ingredientId": "cooking_oil", "rawGrams": 6, "displayMeasure": "1 tsp" },
+      { "ingredientId": "basic_spices", "rawGrams": 6, "displayMeasure": "jeera, haldi, mirch, salt" }
+    ],
+    "swaps": [
+      { "fromId": "chicken_thigh", "toId": "chicken_breast", "toGrams": 150, "note": "Leaner cut with ~4g more protein" }
+    ],
+    "steps": [
+      "Heat oil in pressure cooker, crackle jeera, and sauté sliced onion 3 min.",
+      "Toss in chicken pieces, curd, and spices; sear 4 min.",
+      "Add washed rice and 1.25 cups water; pressure cook 2 whistles (12–15 min) and let pressure release."
+    ]
+  },
+  {
+    "id": "pepper_prawns_poha",
+    "title": "Garlic-Pepper Prawns & Poha",
+    "subtitle": "Ultra-lean 29g protein coastal breakfast/dinner",
+    "slots": ["Breakfast", "Dinner", "Pre/Post Workout"],
+    "diet": "non_veg",
+    "jainSafe": false,
+    "minGear": "induction",
+    "requiresFridge": true,
+    "activeTimeMin": { "beginner": 12, "fast": 7 },
+    "passiveTimeMin": 3,
+    "vessels": ["1 pan/kadhai", "1 strainer"],
+    "ingredients": [
+      { "ingredientId": "prawns", "rawGrams": 125, "displayMeasure": "1/2 pack (125g)" },
+      { "ingredientId": "poha", "rawGrams": 60, "displayMeasure": "3/4 cup dry" },
+      { "ingredientId": "capsicum", "rawGrams": 60, "displayMeasure": "1/2 capsicum" },
+      { "ingredientId": "onion", "rawGrams": 50, "displayMeasure": "1 small" },
+      { "ingredientId": "cooking_oil", "rawGrams": 6, "displayMeasure": "1 tsp" },
+      { "ingredientId": "basic_spices", "rawGrams": 5, "displayMeasure": "haldi, pepper, salt" }
+    ],
+    "swaps": [
+      { "fromId": "prawns", "toId": "egg_whole", "toGrams": 150, "note": "3-egg budget swap saves ~₹85" }
+    ],
+    "steps": [
+      "Rinse poha in a strainer and let soften 3 min.",
+      "Heat oil in pan, sauté onion and capsicum 3 min, then toss in cleaned prawns with haldi, pepper, and salt.",
+      "Cook prawns 3–4 min until pink and curled; fold in poha, toss 1 min, and serve."
+    ]
+  }
+]
