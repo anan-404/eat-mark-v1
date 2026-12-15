@@ -65,6 +65,7 @@ export interface Recipe {
   jainNote?: string;
   minGear: GearLevel;
   requiresFridge: boolean;
+  everydayDinner?: boolean;
   airFryer?: { tempC: number; minMinutes: number; maxMinutes: number; source: string };
   activeTimeMin: {
     beginner: number;

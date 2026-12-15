@@ -2,6 +2,8 @@
 import { useState } from 'react';
 import { useApp } from '../state/AppContext';
 import type { ComputedRecipe } from '../types';
+import { INGREDIENT_MAP } from '../utils/nutritionMath';
+import type { PantryMatch } from '../utils/pantryMatch';
 
 const DIET_LABELS: Record<string, string> = {
   veg: 'VEG',
@@ -24,7 +26,7 @@ const DIET_GLOW: Record<string, string> = {
   non_veg: 'bg-[#ff5a26]/25',
 };
 
-export function MealCard({ item }: { item: ComputedRecipe }) {
+export function MealCard({ item, pantryMatch }: { item: ComputedRecipe; pantryMatch?: PantryMatch }) {
   const { setSelectedRecipeId, logMeal } = useApp();
   const [justLogged, setJustLogged] = useState(false);
 
@@ -104,6 +106,19 @@ export function MealCard({ item }: { item: ComputedRecipe }) {
           {recipe.subtitle}
         </p>
       </div>
+
+      {pantryMatch && (
+        <div className="relative mt-3 space-y-1 rounded-lg border border-white/10 bg-black/20 px-2.5 py-2 text-xs leading-relaxed">
+          {pantryMatch.priority.length > 0 && (
+            <p className="font-semibold text-amber-200">Use first: {pantryMatch.priority.map((id) => INGREDIENT_MAP[id].name).join(', ')}</p>
+          )}
+          {pantryMatch.missing.length > 0 && (
+            <p className="text-white/85">Missing: {pantryMatch.missing.map((id) => INGREDIENT_MAP[id].name).join(', ')}</p>
+          )}
+          {pantryMatch.swap && <p className="text-emerald-200">Try {INGREDIENT_MAP[pantryMatch.swap.toId].name} instead. Open the recipe for the swap.</p>}
+          {!pantryMatch.missing.length && !pantryMatch.priority.length && <p className="text-emerald-200">You have the required ingredients.</p>}
+        </div>
+      )}
 
       {recipe.airFryer && (
         <p className="relative mt-3 text-xs font-semibold text-amber-200">

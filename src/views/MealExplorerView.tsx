@@ -1,9 +1,11 @@
-﻿import { ArrowUpDown, Check, Fan, SlidersHorizontal } from 'lucide-react';
+﻿import { ArrowUpDown, Check, CookingPot, Fan, SlidersHorizontal } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { MealCard } from '../components/MealCard';
+import { PantryFinder } from '../components/PantryFinder';
 import { useApp } from '../state/AppContext';
 import type { MealSlot, SortOption } from '../types';
 import { filterAndSortRecipes } from '../utils/filterSort';
+import { groupPantryMeals, matchGroupLabels } from '../utils/pantryMatch';
 
 const SLOTS: (MealSlot | 'All')[] = [
   'All',
@@ -42,12 +44,20 @@ export function MealExplorerView() {
   } = useApp();
   const [selectedSlot, setSelectedSlot] = useState<MealSlot | 'All'>('All');
   const [airFryerOnly, setAirFryerOnly] = useState(false);
+  const [pantryFinder, setPantryFinder] = useState(false);
+  const [dinnersOnly, setDinnersOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('cost_per_protein');
   const [loggedStapleId, setLoggedStapleId] = useState<string | null>(null);
 
   const meals = useMemo(
-    () => filterAndSortRecipes(computedRecipes, state.profile, selectedSlot, sortBy, airFryerOnly),
-    [computedRecipes, state.profile, selectedSlot, sortBy, airFryerOnly]
+    () => filterAndSortRecipes(computedRecipes, state.profile, selectedSlot, sortBy, airFryerOnly)
+      .filter(({ recipe }) => !dinnersOnly || recipe.everydayDinner),
+    [computedRecipes, state.profile, selectedSlot, sortBy, airFryerOnly, dinnersOnly]
+  );
+
+  const matchedMeals = useMemo(
+    () => pantryFinder ? groupPantryMeals(meals, state.ownedPantryIds, state.useFirstPantryIds) : [],
+    [pantryFinder, meals, state.ownedPantryIds, state.useFirstPantryIds],
   );
 
   const handleStapleTap = (staple: (typeof quickStaples)[number]) => {
@@ -144,21 +154,46 @@ export function MealExplorerView() {
       </div>
 
       <div>
-        <button
-          type="button"
-          aria-pressed={airFryerOnly}
-          onClick={() => {
-            setAirFryerOnly(!airFryerOnly);
-            setSelectedSlot('All');
-          }}
-          className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold ${
-            airFryerOnly
-              ? 'border-emerald-600/50 bg-emerald-100 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100'
-              : 'border-zinc-900/15 bg-white/70 text-zinc-800 dark:border-white/15 dark:bg-white/5 dark:text-zinc-100'
-          }`}
-        >
-          <Fan aria-hidden="true" className="h-4 w-4" /> Low-oil air fryer
-        </button>
+        <div aria-label="Meal collections" className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            aria-pressed={pantryFinder}
+            onClick={() => setPantryFinder(!pantryFinder)}
+            className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold ${
+              pantryFinder ? 'border-emerald-600/50 bg-emerald-100 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100' : 'border-emerald-600/45 bg-white/70 hover:bg-emerald-50 dark:bg-emerald-950/30'
+            }`}
+          >
+            <CookingPot aria-hidden="true" className="h-4 w-4" /> Cook with what I have
+          </button>
+          <button
+            type="button"
+            aria-pressed={dinnersOnly}
+            onClick={() => {
+              setDinnersOnly(!dinnersOnly);
+              setAirFryerOnly(false);
+              setSelectedSlot('All');
+            }}
+            className={`inline-flex items-center rounded-xl border px-3.5 py-2 text-sm font-semibold ${
+              dinnersOnly ? 'border-emerald-600/50 bg-emerald-100 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100' : 'border-zinc-900/15 bg-white/70 dark:border-white/15 dark:bg-white/5'
+            }`}
+          >
+            Everyday dinners
+          </button>
+          <button
+            type="button"
+            aria-pressed={airFryerOnly}
+            onClick={() => {
+              setAirFryerOnly(!airFryerOnly);
+              setDinnersOnly(false);
+              setSelectedSlot('All');
+            }}
+            className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-semibold ${
+              airFryerOnly ? 'border-emerald-600/50 bg-emerald-100 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100' : 'border-zinc-900/15 bg-white/70 dark:border-white/15 dark:bg-white/5'
+            }`}
+          >
+            <Fan aria-hidden="true" className="h-4 w-4" /> Low-oil air fryer
+          </button>
+        </div>
         {airFryerOnly && (
           <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
             Up to 1 tsp of added oil per recipe. These recipes need an air fryer, not a stove.
@@ -166,9 +201,11 @@ export function MealExplorerView() {
         )}
       </div>
 
+      {pantryFinder && <PantryFinder />}
+
       {/* Slot Tabs */}
       <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
-        {SLOTS.filter((slot) => airFryerOnly ? !['Breakfast', 'No-Cook', 'Pre/Post Workout'].includes(slot) : slot !== 'Snack').map((slot) => {
+        {SLOTS.filter((slot) => dinnersOnly ? ['All', 'Lunch', 'Dinner'].includes(slot) : airFryerOnly ? !['Breakfast', 'No-Cook', 'Pre/Post Workout'].includes(slot) : slot !== 'Snack').map((slot) => {
           const active = selectedSlot === slot;
           return (
             <button
@@ -207,6 +244,28 @@ export function MealExplorerView() {
             <SlidersHorizontal className="h-3.5 w-3.5" />
             Edit Kitchen Setup
           </button>
+        </div>
+      ) : pantryFinder ? (
+        <div className="space-y-5">
+          <p role="status" className="text-sm text-zinc-600 dark:text-zinc-400">
+            {matchedMeals[0].length} ready to cook · {matchedMeals[1].length} one ingredient away
+          </p>
+          {matchedMeals.map((group, index) => {
+            const label = matchGroupLabels[index as keyof typeof matchGroupLabels];
+            if (!group.length) return null;
+            const cards = group.map(({ item, match }) => <MealCard key={item.recipe.id} item={item} pantryMatch={match} />);
+            return index === 2 ? (
+              <details key={label} className="rounded-2xl border border-zinc-900/10 p-3 dark:border-white/10">
+                <summary className="cursor-pointer text-sm font-semibold">{label} ({group.length})</summary>
+                <div className="mt-3 space-y-3">{cards}</div>
+              </details>
+            ) : (
+              <section key={label} aria-label={label} className="space-y-3">
+                <h2 className="font-display text-lg font-bold">{label} ({group.length})</h2>
+                {cards}
+              </section>
+            );
+          })}
         </div>
       ) : (
         <div className="space-y-3.5">

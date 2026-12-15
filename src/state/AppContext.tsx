@@ -25,6 +25,7 @@ interface PersistedState {
   profile: KitchenProfile;
   pantryMode: boolean;
   ownedPantryIds: string[];
+  useFirstPantryIds: string[];
   priceOverrides: Record<string, number>;
   dailyLogByDate: Record<string, DailyLogEntry[]>;
   theme: 'light' | 'dark';
@@ -45,6 +46,7 @@ const DEFAULT_STATE: PersistedState = {
   },
   pantryMode: true,
   ownedPantryIds: DEFAULT_PANTRY_IDS,
+  useFirstPantryIds: [],
   priceOverrides: {},
   dailyLogByDate: {},
   theme: 'dark',
@@ -85,6 +87,7 @@ interface AppContextValue {
   updateProfile: (patch: Partial<KitchenProfile>) => void;
   setPantryMode: (enabled: boolean) => void;
   toggleOwnedPantry: (ingredientId: string) => void;
+  toggleUseFirstPantry: (ingredientId: string) => void;
   setPriceOverride: (ingredientId: string, priceInr: number | null) => void;
   resetAllPrices: () => void;
   toggleTheme: () => void;
@@ -149,6 +152,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         ownedPantryIds: exists
           ? prev.ownedPantryIds.filter((id) => id !== ingredientId)
           : [...prev.ownedPantryIds, ingredientId],
+        useFirstPantryIds: exists
+          ? prev.useFirstPantryIds.filter((id) => id !== ingredientId)
+          : prev.useFirstPantryIds,
+      };
+    });
+  };
+
+  const toggleUseFirstPantry = (ingredientId: string) => {
+    setState((prev) => {
+      if (!prev.ownedPantryIds.includes(ingredientId)) return prev;
+      return {
+        ...prev,
+        useFirstPantryIds: prev.useFirstPantryIds.includes(ingredientId)
+          ? prev.useFirstPantryIds.filter((id) => id !== ingredientId)
+          : [...prev.useFirstPantryIds, ingredientId],
       };
     });
   };
@@ -282,6 +300,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         updateProfile,
         setPantryMode,
         toggleOwnedPantry,
+        toggleUseFirstPantry,
         setPriceOverride,
         resetAllPrices,
         toggleTheme,
