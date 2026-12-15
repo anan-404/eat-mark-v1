@@ -1,4 +1,4 @@
-﻿import { Check, Clock, Flame, UtensilsCrossed } from 'lucide-react';
+﻿import { Check, Clock, UtensilsCrossed } from 'lucide-react';
 import { useState } from 'react';
 import { useApp } from '../state/AppContext';
 import type { ComputedRecipe } from '../types';
@@ -30,7 +30,7 @@ export function MealCard({ item, pantryMatch }: { item: ComputedRecipe; pantryMa
   const { setSelectedRecipeId, logMeal } = useApp();
   const [justLogged, setJustLogged] = useState(false);
 
-  const { recipe, macros, effectiveCostInr, costPerGramProtein, activeMinutes } = item;
+  const { recipe, macros, checkoutCostInr, totalCostInr, hasSampleCheckoutPrice, activeMinutes } = item;
   const oilText = item.items.find((ingredient) => ingredient.ingredientId === 'cooking_oil')?.displayMeasure;
   const backdrop = DIET_BACKDROPS[recipe.diet] || DIET_BACKDROPS.veg;
   const glow = DIET_GLOW[recipe.diet] || DIET_GLOW.veg;
@@ -48,7 +48,7 @@ export function MealCard({ item, pantryMatch }: { item: ComputedRecipe; pantryMa
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
           e.preventDefault();
           setSelectedRecipeId(recipe.id);
         }
@@ -130,7 +130,7 @@ export function MealCard({ item, pantryMatch }: { item: ComputedRecipe; pantryMa
       <div className="relative mt-4 flex flex-wrap items-center justify-between gap-2 pt-1">
         <div className="flex flex-wrap items-center gap-2.5 text-xs text-white/85">
           <span className="num-mono inline-flex items-center rounded-full bg-[#ff5a26] px-2.5 py-0.5 text-xs font-bold text-white shadow-sm">
-            ₹{Math.round(effectiveCostInr)}
+            Shop ₹{checkoutCostInr.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
           </span>
           <span className="num-mono font-bold text-emerald-400">
             {Math.round(macros.protein)}g prot
@@ -145,10 +145,10 @@ export function MealCard({ item, pantryMatch }: { item: ComputedRecipe; pantryMa
           </span>
         </div>
 
-        <span className="inline-flex items-center gap-1 text-[11px] text-white/65">
-          <Flame className="h-3 w-3 text-[#ff5a26]" />
-          <span className="num-mono">₹{costPerGramProtein.toFixed(2)}</span>/g
-        </span>
+        <div className="text-xs text-white/75">
+          Portion ₹{totalCostInr.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
+          {hasSampleCheckoutPrice && <span className="block text-[11px] text-white/60">Includes sample prices</span>}
+        </div>
       </div>
     </div>
   );

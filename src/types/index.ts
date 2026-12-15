@@ -5,12 +5,11 @@ export type MealSlot =
   | 'Breakfast'
   | 'Lunch'
   | 'Dinner'
-  | 'Tiffin'
   | 'Snack'
   | 'Pre/Post Workout'
   | 'No-Cook';
 
-export type SortOption = 'cost_per_protein' | 'lowest_cost' | 'fastest_active';
+export type SortOption = 'lowest_checkout' | 'cost_per_protein' | 'lowest_cost' | 'fastest_active';
 
 export type IngredientCategory =
   | 'protein'
@@ -83,6 +82,12 @@ export interface ComputedIngredient extends RecipeIngredient {
   macros: Macros;
   costInr: number;
   excludedByPantry: boolean;
+  packGrams: number;
+  packPriceInr: number;
+  unitsToBuy: number;
+  checkoutCostInr: number;
+  gramsLeftOver: number;
+  samplePrice: boolean;
 }
 
 export interface ComputedRecipe {
@@ -90,6 +95,8 @@ export interface ComputedRecipe {
   macros: Macros;
   totalCostInr: number;
   effectiveCostInr: number;
+  checkoutCostInr: number;
+  hasSampleCheckoutPrice: boolean;
   costPerGramProtein: number;
   activeMinutes: number;
   items: ComputedIngredient[];

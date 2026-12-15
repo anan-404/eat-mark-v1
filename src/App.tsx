@@ -1,4 +1,5 @@
-﻿import { BottomNav } from './components/BottomNav';
+﻿import { useEffect } from 'react';
+import { BottomNav } from './components/BottomNav';
 import { TopTrackerBar } from './components/TopTrackerBar';
 import { AppProvider, useApp } from './state/AppContext';
 import { KitchenSetupView } from './views/KitchenSetupView';
@@ -10,6 +11,7 @@ import { ZeroWasteLoopView } from './views/ZeroWasteLoopView';
 
 function MainShell() {
   const { activeTab } = useApp();
+  useEffect(() => { window.scrollTo(0, 0); }, [activeTab]);
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#f4f3ef] text-zinc-900 dark:bg-[#0a0a0d] dark:text-zinc-100">

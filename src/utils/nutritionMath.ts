@@ -1,4 +1,5 @@
 import ingredientsData from '../data/ingredients.json';
+import { costForQuantity, resolvePurchaseUnit, type PurchaseUnits } from './groceryCost';
 import type {
   ComputedIngredient,
   ComputedRecipe,
@@ -15,24 +16,15 @@ export const INGREDIENT_MAP: Record<string, Ingredient> = Object.fromEntries(
   INGREDIENTS.map((item) => [item.id, item])
 );
 
-export function getEffectivePricePerUnit(
-  ingredient: Ingredient,
-  priceOverrides: Record<string, number>
-): number {
-  const override = priceOverrides[ingredient.id];
-  return typeof override === 'number' && override >= 0
-    ? override
-    : ingredient.defaultPriceInr;
-}
-
 export function computeIngredientAmount(
   ingredient: Ingredient,
   rawGrams: number,
-  priceOverrides: Record<string, number>
+  priceOverrides: Record<string, number>,
+  purchaseUnits: PurchaseUnits = {},
 ): { macros: Macros; costInr: number } {
   const factor = rawGrams / 100;
-  const unitPrice = getEffectivePricePerUnit(ingredient, priceOverrides);
-  const costInr = (rawGrams / ingredient.priceUnitGrams) * unitPrice;
+  const unit = resolvePurchaseUnit(ingredient, priceOverrides, purchaseUnits);
+  const costInr = costForQuantity(rawGrams, unit).portionCostInr;
 
   return {
     macros: {
@@ -47,6 +39,7 @@ export function computeIngredientAmount(
 
 export interface ComputeRecipeOptions {
   priceOverrides: Record<string, number>;
+  purchaseUnits?: PurchaseUnits;
   ownedPantryIds: string[];
   pantryMode: boolean;
   speed: CookingSpeed;
@@ -56,7 +49,7 @@ export function computeRecipe(
   recipe: Recipe,
   options: ComputeRecipeOptions
 ): ComputedRecipe {
-  const { priceOverrides, ownedPantryIds, pantryMode, speed } = options;
+  const { priceOverrides, purchaseUnits, ownedPantryIds, pantryMode, speed } = options;
 
   let protein = 0;
   let carbs = 0;
@@ -64,6 +57,8 @@ export function computeRecipe(
   let kcal = 0;
   let totalCostInr = 0;
   let effectiveCostInr = 0;
+  let checkoutCostInr = 0;
+  let hasSampleCheckoutPrice = false;
 
   const items: ComputedIngredient[] = recipe.ingredients.map((ri) => {
     const ingredient = INGREDIENT_MAP[ri.ingredientId];
@@ -74,21 +69,26 @@ export function computeRecipe(
     const { macros, costInr } = computeIngredientAmount(
       ingredient,
       ri.rawGrams,
-      priceOverrides
+      priceOverrides, purchaseUnits
     );
 
     const excludedByPantry =
       pantryMode &&
-      ingredient.isPantryStaple &&
       ownedPantryIds.includes(ingredient.id);
 
-    protein += macros.protein;
-    carbs += macros.carbs;
-    fat += macros.fat;
-    kcal += macros.kcal;
-    totalCostInr += costInr;
-    if (!excludedByPantry) {
-      effectiveCostInr += costInr;
+    const pack = resolvePurchaseUnit(ingredient, priceOverrides, purchaseUnits);
+    const buying = costForQuantity(ri.rawGrams, pack);
+    if (!ri.optional) {
+      protein += macros.protein;
+      carbs += macros.carbs;
+      fat += macros.fat;
+      kcal += macros.kcal;
+      totalCostInr += costInr;
+      if (!excludedByPantry) {
+        effectiveCostInr += costInr;
+        checkoutCostInr += buying.checkoutCostInr;
+        hasSampleCheckoutPrice ||= pack.sample;
+      }
     }
 
     return {
@@ -97,6 +97,12 @@ export function computeRecipe(
       macros,
       costInr,
       excludedByPantry,
+      packGrams: pack.grams,
+      packPriceInr: pack.priceInr,
+      unitsToBuy: buying.unitsToBuy,
+      checkoutCostInr: buying.checkoutCostInr,
+      gramsLeftOver: buying.gramsLeftOver,
+      samplePrice: pack.sample,
     };
   });
 
@@ -107,6 +113,8 @@ export function computeRecipe(
     macros: { protein, carbs, fat, kcal },
     totalCostInr,
     effectiveCostInr,
+    checkoutCostInr,
+    hasSampleCheckoutPrice,
     costPerGramProtein,
     activeMinutes: recipe.activeTimeMin[speed],
     items,
@@ -116,7 +124,8 @@ export function computeRecipe(
 export function computeSwapDelta(
   recipe: Recipe,
   swap: RecipeSwap,
-  priceOverrides: Record<string, number>
+  priceOverrides: Record<string, number>,
+  purchaseUnits: PurchaseUnits = {},
 ): { proteinDeltaG: number; costDeltaInr: number; toName: string; fromName: string } {
   const fromItem = recipe.ingredients.find((i) => i.ingredientId === swap.fromId);
   const fromIng = INGREDIENT_MAP[swap.fromId];
@@ -126,8 +135,8 @@ export function computeSwapDelta(
     return { proteinDeltaG: 0, costDeltaInr: 0, toName: swap.toId, fromName: swap.fromId };
   }
 
-  const fromCalc = computeIngredientAmount(fromIng, fromItem.rawGrams, priceOverrides);
-  const toCalc = computeIngredientAmount(toIng, swap.toGrams, priceOverrides);
+  const fromCalc = computeIngredientAmount(fromIng, fromItem.rawGrams, priceOverrides, purchaseUnits);
+  const toCalc = computeIngredientAmount(toIng, swap.toGrams, priceOverrides, purchaseUnits);
 
   return {
     proteinDeltaG: toCalc.macros.protein - fromCalc.macros.protein,

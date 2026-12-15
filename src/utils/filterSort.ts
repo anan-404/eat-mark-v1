@@ -57,6 +57,9 @@ export function filterAndSortRecipes(
   });
 
   return [...filtered].sort((a, b) => {
+    if (sortBy === 'lowest_checkout') {
+      return a.checkoutCostInr - b.checkoutCostInr || a.effectiveCostInr - b.effectiveCostInr;
+    }
     if (sortBy === 'cost_per_protein') {
       return a.costPerGramProtein - b.costPerGramProtein;
     }

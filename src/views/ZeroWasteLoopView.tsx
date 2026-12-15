@@ -1,6 +1,7 @@
 ﻿import { Check, Copy, PackageCheck } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useApp } from '../state/AppContext';
+import { isDietCompatible, isGearCompatible } from '../utils/filterSort';
 import { buildLoopShoppingList, formatWhatsAppList } from '../utils/shoppingList';
 
 export function ZeroWasteLoopView() {
@@ -10,14 +11,24 @@ export function ZeroWasteLoopView() {
     recipeMap,
     computedRecipes,
     setSelectedRecipeId,
+    setActiveTab,
   } = useApp();
 
-  const defaultLoopId =
-    loops.find((l) => l.diet === state.profile.diet)?.id || loops[0]?.id;
-  const [activeLoopId, setActiveLoopId] = useState<string>(defaultLoopId);
+  const fittingLoops = loops.filter((loop) =>
+    isGearCompatible(loop.minGear, state.profile.gear) &&
+    (!loop.requiresFridge || state.profile.hasFridge) &&
+    loop.days.every((day) => day.recipeIds.every((id) => {
+      const recipe = recipeMap[id];
+      return recipe && isDietCompatible(recipe.diet, recipe.jainSafe, state.profile.diet) &&
+        isGearCompatible(recipe.minGear, state.profile.gear) &&
+        (!recipe.requiresFridge || state.profile.hasFridge);
+    })),
+  );
+  const [activeLoopId, setActiveLoopId] = useState<string>(() =>
+    fittingLoops.find((loop) => loop.diet === state.profile.diet)?.id ?? fittingLoops[0]?.id ?? '');
   const [copied, setCopied] = useState(false);
-
-  const activeLoop = loops.find((l) => l.id === activeLoopId) || loops[0];
+  const [manualCopy, setManualCopy] = useState(false);
+  const activeLoop = fittingLoops.find((loop) => loop.id === activeLoopId) ?? fittingLoops[0];
 
   const computedMap = useMemo(
     () => Object.fromEntries(computedRecipes.map((c) => [c.recipe.id, c])),
@@ -26,19 +37,21 @@ export function ZeroWasteLoopView() {
 
   const shoppingItems = useMemo(
     () =>
-      buildLoopShoppingList(
+      activeLoop ? buildLoopShoppingList(
         activeLoop,
         recipeMap,
         state.priceOverrides,
         state.ownedPantryIds,
-        state.pantryMode
-      ),
+        state.pantryMode,
+        state.purchaseUnits,
+      ) : [],
     [
       activeLoop,
       recipeMap,
       state.priceOverrides,
       state.ownedPantryIds,
       state.pantryMode,
+      state.purchaseUnits,
     ]
   );
 
@@ -46,21 +59,24 @@ export function ZeroWasteLoopView() {
     .filter((i) => !i.excludedByPantry)
     .reduce((sum, i) => sum + i.estimatedPackCostInr, 0);
 
+  if (!activeLoop) return (
+    <div className="space-y-3">
+      <h1 className="font-display text-xl font-bold">3-Day Zero-Waste Loop</h1>
+      <p className="text-sm">No three-day plans match your diet, equipment and fridge settings. Your individual meal matches are still available.</p>
+      <button type="button" onClick={() => setActiveTab('explorer')} className="rounded-xl bg-zinc-900 px-4 py-2 text-sm text-white dark:bg-white dark:text-zinc-950">Browse meals</button>
+    </div>
+  );
+
+  const listText = formatWhatsAppList(activeLoop, shoppingItems);
   const handleCopyWhatsApp = async () => {
-    const text = formatWhatsAppList(activeLoop, shoppingItems);
+    setManualCopy(false);
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(listText);
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setCopied(false);
+      setManualCopy(true);
     }
   };
 
@@ -71,19 +87,20 @@ export function ZeroWasteLoopView() {
           3-Day Zero-Waste Loop
         </h1>
         <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-          Grouped meals that finish the exact same perishable packs in 72 hours so nothing spoils.
+          A three-day plan that reuses ingredients and estimates the packs you need. Pack sizes and leftovers vary.
         </p>
       </div>
 
       {/* Loop Selector */}
       <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
-        {loops.map((loop) => {
+        {fittingLoops.map((loop) => {
           const active = loop.id === activeLoop.id;
           return (
             <button
               key={loop.id}
               type="button"
-              onClick={() => setActiveLoopId(loop.id)}
+              aria-pressed={active}
+              onClick={() => { setActiveLoopId(loop.id); setManualCopy(false); setCopied(false); }}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 active
                   ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
@@ -104,8 +121,9 @@ export function ZeroWasteLoopView() {
             <div className="text-xs font-semibold text-emerald-950 dark:text-emerald-200">
               {activeLoop.subtitle}
             </div>
-            <p className="mt-1 text-[11px] leading-relaxed text-emerald-900/80 dark:text-emerald-300/80">
+            <p className="mt-1 text-xs leading-relaxed text-emerald-900/80 dark:text-emerald-300/80">
               {activeLoop.sharedPacksNote}
+              {activeLoop.diet === 'non_veg' && <> <a href="https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts" className="underline">Safe storage guide</a>.</>}
             </p>
           </div>
         </div>
@@ -165,7 +183,7 @@ export function ZeroWasteLoopView() {
               Consolidated Pack List
             </h2>
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              Est. pack total:{' '}
+              Estimated shop total:{' '}
               <span className="num-mono font-semibold text-[#ff5a26]">
                 ₹{Math.round(totalPackCost)}
               </span>{' '}
@@ -187,6 +205,13 @@ export function ZeroWasteLoopView() {
           </button>
         </div>
 
+        {manualCopy && (
+          <label className="mt-3 block text-xs">
+            Select and copy this list.
+            <textarea readOnly value={listText} rows={7} onFocus={(e) => e.currentTarget.select()} className="mt-1 block w-full rounded-xl border border-current bg-transparent p-2 text-sm" />
+          </label>
+        )}
+
         <div className="mt-3 divide-y divide-zinc-900/10 dark:divide-white/10">
           {shoppingItems.map((item) => (
             <div
@@ -207,11 +232,12 @@ export function ZeroWasteLoopView() {
                   )}
                 </div>
                 <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                  Buy{' '}
+                  {item.excludedByPantry ? 'On hand: allow' : 'Buy'}{' '}
                   <span className="num-mono font-medium">
-                    {item.packsNeeded}x {item.ingredient.packLabel}
+                    {item.packsNeeded} × {item.unitGrams} g
                   </span>{' '}
                   · uses <span className="num-mono">{Math.round(item.totalGrams)}g</span>
+                  {!item.excludedByPantry && item.samplePrice && ' · sample price'}
                 </div>
               </div>
 

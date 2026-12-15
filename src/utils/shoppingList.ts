@@ -1,11 +1,14 @@
 import type { Ingredient, Recipe, ZeroWasteLoop } from '../types';
-import { getEffectivePricePerUnit, INGREDIENT_MAP } from './nutritionMath';
+import { costForQuantity, resolvePurchaseUnit, type PurchaseUnits } from './groceryCost';
+import { INGREDIENT_MAP } from './nutritionMath';
 
 export interface ConsolidatedGroceryItem {
   ingredient: Ingredient;
   totalGrams: number;
   packsNeeded: number;
   estimatedPackCostInr: number;
+  unitGrams: number;
+  samplePrice: boolean;
   excludedByPantry: boolean;
 }
 
@@ -14,7 +17,8 @@ export function buildLoopShoppingList(
   recipeMap: Record<string, Recipe>,
   priceOverrides: Record<string, number>,
   ownedPantryIds: string[],
-  pantryMode: boolean
+  pantryMode: boolean,
+  purchaseUnits: PurchaseUnits = {},
 ): ConsolidatedGroceryItem[] {
   const totals: Record<string, number> = {};
 
@@ -23,6 +27,7 @@ export function buildLoopShoppingList(
       const recipe = recipeMap[recipeId];
       if (!recipe) continue;
       for (const ri of recipe.ingredients) {
+        if (ri.optional) continue;
         totals[ri.ingredientId] = (totals[ri.ingredientId] || 0) + ri.rawGrams;
       }
     }
@@ -35,22 +40,17 @@ export function buildLoopShoppingList(
 
       const excludedByPantry =
         pantryMode &&
-        ingredient.isPantryStaple &&
-        ownedPantryIds.includes(ingredient.id);
+          ownedPantryIds.includes(ingredient.id);
 
-      const packsNeeded = Math.max(
-        1,
-        Math.ceil(totalGrams / ingredient.packSizeGrams)
-      );
-      const unitPrice = getEffectivePricePerUnit(ingredient, priceOverrides);
-      const packPrice =
-        (ingredient.packSizeGrams / ingredient.priceUnitGrams) * unitPrice;
-
+      const pack = resolvePurchaseUnit(ingredient, priceOverrides, purchaseUnits);
+      const { unitsToBuy: packsNeeded, checkoutCostInr } = costForQuantity(totalGrams, pack);
       return {
         ingredient,
         totalGrams,
         packsNeeded,
-        estimatedPackCostInr: packsNeeded * packPrice,
+        estimatedPackCostInr: checkoutCostInr,
+        unitGrams: pack.grams,
+        samplePrice: pack.sample,
         excludedByPantry,
       };
     })
@@ -78,14 +78,10 @@ export function formatWhatsAppList(
     `*${loop.title} — 3-Day Shopping List*`,
     '',
     ...activeItems.map((item) => {
-      const packText =
-        item.packsNeeded > 1
-          ? `${item.packsNeeded}x ${item.ingredient.packLabel}`
-          : item.ingredient.packLabel;
-      return `• ${item.ingredient.name}: ${packText} (uses ${Math.round(item.totalGrams)}g) — ~₹${Math.round(item.estimatedPackCostInr)}`;
+      return `• ${item.ingredient.name}: buy ${item.packsNeeded} × ${item.unitGrams}g (uses ${Math.round(item.totalGrams)}g) — ₹${Math.round(item.estimatedPackCostInr)}${item.samplePrice ? ' (sample price)' : ''}`;
     }),
     '',
-    `Estimated Pack Total: ~₹${Math.round(totalCost)}`,
+    `Estimated shop total: ~₹${Math.round(totalCost)}`,
   ];
 
   return lines.join('\n');

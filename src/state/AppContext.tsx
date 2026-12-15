@@ -1,4 +1,5 @@
 ﻿import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { isPurchaseUnit, type PurchaseUnits, type PurchaseUnit } from '../utils/groceryCost';
 import loopsData from '../data/loops.json';
 import quickStaplesData from '../data/quickStaples.json';
 import recipesData from '../data/recipes.json';
@@ -27,6 +28,7 @@ interface PersistedState {
   ownedPantryIds: string[];
   useFirstPantryIds: string[];
   priceOverrides: Record<string, number>;
+  purchaseUnits: PurchaseUnits;
   dailyLogByDate: Record<string, DailyLogEntry[]>;
   theme: 'light' | 'dark';
 }
@@ -48,6 +50,7 @@ const DEFAULT_STATE: PersistedState = {
   ownedPantryIds: DEFAULT_PANTRY_IDS,
   useFirstPantryIds: [],
   priceOverrides: {},
+  purchaseUnits: {},
   dailyLogByDate: {},
   theme: 'dark',
 };
@@ -68,6 +71,9 @@ function loadState(): PersistedState {
     return {
       ...DEFAULT_STATE,
       ...parsed,
+      purchaseUnits: parsed.purchaseUnits && typeof parsed.purchaseUnits === 'object' ? parsed.purchaseUnits : {},
+      ownedPantryIds: Array.isArray(parsed.ownedPantryIds) ? parsed.ownedPantryIds : DEFAULT_PANTRY_IDS,
+      useFirstPantryIds: Array.isArray(parsed.useFirstPantryIds) ? parsed.useFirstPantryIds : [],
       profile: {
         ...DEFAULT_STATE.profile,
         ...(parsed.profile || {}),
@@ -88,7 +94,7 @@ interface AppContextValue {
   setPantryMode: (enabled: boolean) => void;
   toggleOwnedPantry: (ingredientId: string) => void;
   toggleUseFirstPantry: (ingredientId: string) => void;
-  setPriceOverride: (ingredientId: string, priceInr: number | null) => void;
+  setPurchaseUnit: (ingredientId: string, unit: PurchaseUnit | null) => void;
   resetAllPrices: () => void;
   toggleTheme: () => void;
   logMeal: (computed: ComputedRecipe) => void;
@@ -114,7 +120,16 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [activeTab, setActiveTab] = useState<ActiveTab>('explorer');
   const [selectedRecipeId, setSelectedRecipeId] = useState<string | null>(null);
 
-  const todayKey = getTodayKey();
+  const [todayKey, setTodayKey] = useState(getTodayKey);
+  useEffect(() => {
+    const refresh = () => setTodayKey(getTodayKey());
+    const timer = window.setInterval(refresh, 30000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -171,20 +186,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
-  const setPriceOverride = (ingredientId: string, priceInr: number | null) => {
+  const setPurchaseUnit = (ingredientId: string, unit: PurchaseUnit | null) => {
+    if (unit !== null && !isPurchaseUnit(unit)) return;
     setState((prev) => {
-      const next = { ...prev.priceOverrides };
-      if (priceInr === null || Number.isNaN(priceInr)) {
-        delete next[ingredientId];
-      } else {
-        next[ingredientId] = Math.max(0, priceInr);
-      }
-      return { ...prev, priceOverrides: next };
+      const purchaseUnits = { ...prev.purchaseUnits };
+      const priceOverrides = { ...prev.priceOverrides };
+      if (unit === null) delete purchaseUnits[ingredientId];
+      else purchaseUnits[ingredientId] = unit;
+      delete priceOverrides[ingredientId];
+      return { ...prev, purchaseUnits, priceOverrides };
     });
   };
 
   const resetAllPrices = () => {
-    setState((prev) => ({ ...prev, priceOverrides: {} }));
+    setState((prev) => ({ ...prev, priceOverrides: {}, purchaseUnits: {} }));
   };
 
   const toggleTheme = () => {
@@ -195,18 +210,20 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   const appendLog = (entry: Omit<DailyLogEntry, 'id' | 'timestamp'>) => {
+    const entryDay = getTodayKey();
+    setTodayKey(entryDay);
     const fullEntry: DailyLogEntry = {
       ...entry,
       id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       timestamp: Date.now(),
     };
     setState((prev) => {
-      const existing = prev.dailyLogByDate[todayKey] || [];
+      const existing = prev.dailyLogByDate[entryDay] || [];
       return {
         ...prev,
         dailyLogByDate: {
           ...prev.dailyLogByDate,
-          [todayKey]: [...existing, fullEntry],
+          [entryDay]: [...existing, fullEntry],
         },
       };
     });
@@ -216,7 +233,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     appendLog({
       label: computed.recipe.title,
       proteinG: computed.macros.protein,
-      costInr: computed.effectiveCostInr,
+      costInr: computed.totalCostInr,
       kcal: computed.macros.kcal,
     });
   };
@@ -227,7 +244,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     const calc = computeIngredientAmount(
       ing,
       staple.rawGrams,
-      state.priceOverrides
+      state.priceOverrides, state.purchaseUnits
     );
     appendLog({
       label: staple.label,
@@ -264,12 +281,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return RECIPES.map((recipe) =>
       computeRecipe(recipe, {
         priceOverrides: state.priceOverrides,
+        purchaseUnits: state.purchaseUnits,
         ownedPantryIds: state.ownedPantryIds,
         pantryMode: state.pantryMode,
         speed: state.profile.speed,
       })
     );
-  }, [state.priceOverrides, state.ownedPantryIds, state.pantryMode, state.profile.speed]);
+  }, [state.priceOverrides, state.purchaseUnits, state.ownedPantryIds, state.pantryMode, state.profile.speed]);
 
   const recipeMap = useMemo(
     () => Object.fromEntries(RECIPES.map((r) => [r.id, r])),
@@ -301,7 +319,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setPantryMode,
         toggleOwnedPantry,
         toggleUseFirstPantry,
-        setPriceOverride,
+        setPurchaseUnit,
         resetAllPrices,
         toggleTheme,
         logMeal,

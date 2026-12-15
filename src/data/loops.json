@@ -2,7 +2,7 @@
   {
     "id": "loop_veg_hostel",
     "title": "3-Day Veg Hostel Loop",
-    "subtitle": "Uses 1x 200g Paneer + 1x 400g Curd + 1x Coriander bunch with zero leftovers",
+    "subtitle": "Reuses paneer, curd, coriander and pantry staples over three days",
     "diet": "veg",
     "minGear": "induction",
     "requiresFridge": true,
@@ -28,11 +28,11 @@
   {
     "id": "loop_egg_induction",
     "title": "3-Day Eggetarian Induction Loop",
-    "subtitle": "Finishes 1x 6-Egg tray + 1x 400g Curd + 1x Coriander bunch in 72 hours",
+    "subtitle": "Reuses eggs, curd and everyday pantry ingredients",
     "diet": "egg",
     "minGear": "induction",
     "requiresFridge": true,
-    "sharedPacksNote": "Eggs (4 + 3 = 7, or adjust 3+3 from one 6-pack) + 1 Curd pouch (400g) split across Day 1 & Day 3.",
+    "sharedPacksNote": "The recipes use seven eggs in total. Check the pack list and the curd you already have.",
     "days": [
       {
         "day": 1,
@@ -54,11 +54,11 @@
   {
     "id": "loop_nonveg_bachelor",
     "title": "3-Day Non-Veg Bachelor Loop",
-    "subtitle": "Consumes 1x 500g Chicken Breast + 1x 400g Curd + 1x 6-Egg tray cleanly",
+    "subtitle": "Three days of meals that reuse chicken, curd and eggs",
     "diet": "non_veg",
     "minGear": "induction",
     "requiresFridge": true,
-    "sharedPacksNote": "500g Chicken Breast splits into 165g + 170g + 165g across 3 days so nothing sits past Day 3.",
+    "sharedPacksNote": "Refrigerate raw chicken for no more than 1–2 days at 4°C or below. Freeze the Day 3 portion on shopping day and thaw it in the fridge.",
     "days": [
       {
         "day": 1,

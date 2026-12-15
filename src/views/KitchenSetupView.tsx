@@ -1,5 +1,6 @@
 ﻿import { Calculator } from 'lucide-react';
 import { useState } from 'react';
+import { NumberDraft } from '../components/NumberDraft';
 import { useApp } from '../state/AppContext';
 import type { CookingSpeed, DietType, GearLevel } from '../types';
 
@@ -31,7 +32,7 @@ export function KitchenSetupView() {
 
   const applyWeightTarget = () => {
     const target = Math.round(bodyWeightKg * multiplier);
-    updateProfile({ dailyProteinTargetG: Math.max(40, Math.min(220, target)) });
+    updateProfile({ dailyProteinTargetG: target });
     setShowCalc(false);
   };
 
@@ -58,6 +59,7 @@ export function KitchenSetupView() {
               <button
                 key={opt.value}
                 type="button"
+                aria-pressed={active}
                 onClick={() => updateProfile({ diet: opt.value })}
                 className={`rounded-[18px] border p-3.5 text-left transition-all ${
                   active
@@ -89,6 +91,7 @@ export function KitchenSetupView() {
               <button
                 key={opt.value}
                 type="button"
+                aria-pressed={active}
                 onClick={() => updateProfile({ gear: opt.value })}
                 className={`flex w-full items-center justify-between rounded-[18px] border p-3.5 text-left transition-all ${
                   active
@@ -131,6 +134,7 @@ export function KitchenSetupView() {
               <button
                 key={String(opt.val)}
                 type="button"
+                aria-pressed={profile.hasFridge === opt.val}
                 onClick={() => updateProfile({ hasFridge: opt.val })}
                 className={`rounded-[16px] border py-2.5 px-3 text-xs font-semibold transition-all ${
                   profile.hasFridge === opt.val
@@ -153,6 +157,7 @@ export function KitchenSetupView() {
               <button
                 key={opt.value}
                 type="button"
+                aria-pressed={profile.speed === opt.value}
                 onClick={() => updateProfile({ speed: opt.value })}
                 className={`rounded-[16px] border py-2.5 px-3 text-xs font-semibold transition-all ${
                   profile.speed === opt.value
@@ -178,16 +183,12 @@ export function KitchenSetupView() {
           </label>
           <div className="mt-2 flex items-center gap-2">
             <span className="num-mono text-sm text-zinc-500">₹</span>
-            <input
+            <NumberDraft
               id="daily-budget"
-              type="number"
-              min={50}
-              max={1500}
-              step={10}
+              minimum={50}
+              maximum={1500}
               value={profile.dailyBudgetInr}
-              onChange={(e) =>
-                updateProfile({ dailyBudgetInr: Math.max(50, Number(e.target.value) || 0) })
-              }
+              onCommit={(value) => { if (value !== null) updateProfile({ dailyBudgetInr: value }); }}
               className="num-mono w-full rounded-xl border border-zinc-900/10 bg-white px-3 py-1.5 text-sm font-semibold text-zinc-900 focus:border-[#ff5a26] focus:outline-none dark:border-white/10 dark:bg-white/5 dark:text-white"
             />
           </div>
@@ -211,18 +212,12 @@ export function KitchenSetupView() {
             </button>
           </div>
           <div className="mt-2 flex items-center gap-2">
-            <input
+            <NumberDraft
               id="daily-protein"
-              type="number"
-              min={30}
-              max={250}
-              step={5}
+              minimum={30}
+              maximum={250}
               value={profile.dailyProteinTargetG}
-              onChange={(e) =>
-                updateProfile({
-                  dailyProteinTargetG: Math.max(30, Number(e.target.value) || 0),
-                })
-              }
+              onCommit={(value) => { if (value !== null) updateProfile({ dailyProteinTargetG: value }); }}
               className="num-mono w-full rounded-xl border border-zinc-900/10 bg-white px-3 py-1.5 text-sm font-semibold text-zinc-900 focus:border-[#ff5a26] focus:outline-none dark:border-white/10 dark:bg-white/5 dark:text-white"
             />
             <span className="num-mono text-sm text-zinc-500">g</span>
@@ -231,19 +226,20 @@ export function KitchenSetupView() {
           {showCalc && (
             <div className="mt-3 space-y-2 border-t border-zinc-900/10 pt-2.5 text-xs dark:border-white/10">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-zinc-600 dark:text-zinc-400">Weight (kg)</span>
-                <input
-                  type="number"
-                  min={35}
-                  max={150}
+                <label htmlFor="protein-body-weight" className="text-zinc-600 dark:text-zinc-400">Weight (kg)</label>
+                <NumberDraft
+                  id="protein-body-weight"
+                  minimum={35}
+                  maximum={150}
                   value={bodyWeightKg}
-                  onChange={(e) => setBodyWeightKg(Number(e.target.value) || 60)}
+                  onCommit={(value) => { if (value !== null) setBodyWeightKg(value); }}
                   className="num-mono w-20 rounded-lg border border-zinc-900/10 bg-white px-2 py-1 text-right dark:border-white/10 dark:bg-white/5"
                 />
               </div>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-zinc-600 dark:text-zinc-400">Activity</span>
+                <label htmlFor="protein-multiplier" className="text-zinc-600 dark:text-zinc-400">Activity</label>
                 <select
+                  id="protein-multiplier"
                   value={multiplier}
                   onChange={(e) => setMultiplier(Number(e.target.value))}
                   className="rounded-lg border border-zinc-900/10 bg-white px-2 py-1 text-xs dark:border-white/10 dark:bg-zinc-900"
@@ -253,6 +249,7 @@ export function KitchenSetupView() {
                   <option value={1.5}>Muscle gain (1.5g/kg)</option>
                 </select>
               </div>
+              <p className="text-zinc-600 dark:text-zinc-400">Optional personal logging goal. This is not an RDA or a medical recommendation.</p>
               <button
                 type="button"
                 onClick={applyWeightTarget}

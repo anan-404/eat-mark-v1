@@ -1,5 +1,5 @@
 ﻿import { ArrowLeft, ArrowRight, ArrowRightLeft, Check, ChevronLeft, Clock, UtensilsCrossed } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../state/AppContext';
 import { computeSwapDelta } from '../utils/nutritionMath';
 
@@ -8,11 +8,26 @@ export function TruthCardView() {
     state,
     selectedRecipeId,
     setSelectedRecipeId,
+    setActiveTab,
     computedRecipes,
     logMeal,
   } = useApp();
 
-  const [justLogged, setJustLogged] = useState(false);
+  const [loggedRecipeId, setLoggedRecipeId] = useState<string | null>(null);
+  const surfaceRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const open = Boolean(selectedRecipeId);
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    return () => {
+      document.body.style.overflow = overflow;
+      previous?.focus({ preventScroll: true });
+    };
+  }, [open]);
 
   if (!selectedRecipeId) return null;
 
@@ -20,15 +35,18 @@ export function TruthCardView() {
   const computed = currentIdx >= 0 ? computedRecipes[currentIdx] : null;
   if (!computed) return null;
 
-  const { recipe, macros, effectiveCostInr, costPerGramProtein, activeMinutes, items } = computed;
+  const { recipe, macros, totalCostInr, checkoutCostInr, hasSampleCheckoutPrice, activeMinutes, items } = computed;
 
+  const justLogged = loggedRecipeId === recipe.id;
   const oil = items.find((item) => item.ingredientId === 'cooking_oil');
   const recipeGroup = computedRecipes.filter((item) => Boolean(item.recipe.airFryer) === Boolean(recipe.airFryer));
   const groupIndex = recipeGroup.findIndex((item) => item.recipe.id === recipe.id);
+  const rupees = (value: number) => value.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  const shoppingItems = items.filter((item) => !item.optional && !item.excludedByPantry);
   const handleLog = () => {
     logMeal(computed);
-    setJustLogged(true);
-    setTimeout(() => setJustLogged(false), 1400);
+    setLoggedRecipeId(recipe.id);
+    setTimeout(() => setLoggedRecipeId((last) => last === recipe.id ? null : last), 1400);
   };
 
   const cycleRecipe = (dir: -1 | 1) => {
@@ -39,6 +57,25 @@ export function TruthCardView() {
 
   return (
     <div
+      ref={surfaceRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="truth-card-title"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.stopPropagation();
+          setSelectedRecipeId(null);
+        } else if (event.key === 'Tab') {
+          const items = surfaceRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]');
+          if (!items?.length) return;
+          const first = items[0], last = items[items.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault(); last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault(); first.focus();
+          }
+        }
+      }}
       className="fixed inset-0 z-50 flex flex-col items-center justify-end sm:justify-center bg-black/75 p-2 sm:p-4 backdrop-blur-md"
       onClick={() => setSelectedRecipeId(null)}
     >
@@ -50,6 +87,7 @@ export function TruthCardView() {
         <button
           type="button"
           onClick={() => setSelectedRecipeId(null)}
+          ref={closeRef}
           aria-label="Close Truth Card"
           className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20"
         >
@@ -77,13 +115,13 @@ export function TruthCardView() {
       {/* Smoked-Glass Sheet */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[84vh] w-full max-w-xl overflow-y-auto rounded-[28px] border border-white/15 bg-gradient-to-b from-zinc-800/80 via-zinc-950/95 to-[#0a0a0d] p-5 text-white shadow-[0_28px_80px_rgba(0,0,0,0.75)] backdrop-blur-2xl"
+        className="relative max-h-[calc(100dvh-5rem)] sm:max-h-[84dvh] w-full max-w-xl overflow-y-auto rounded-[28px] border border-white/15 bg-gradient-to-b from-zinc-800/80 via-zinc-950/95 to-[#0a0a0d] p-5 text-white shadow-[0_28px_80px_rgba(0,0,0,0.75)] backdrop-blur-2xl"
       >
         {/* Drag Handle */}
         <div aria-hidden="true" className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/30" />
 
         {/* Title + Subtitle */}
-        <h2 className="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white">
+        <h2 id="truth-card-title" className="font-display text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-white">
           {recipe.title}
         </h2>
         <div className="mt-1 text-xs font-medium text-white/55">
@@ -120,13 +158,39 @@ export function TruthCardView() {
           </div>
           <div>
             <div className="num-mono text-xl font-bold text-[#ff5a26]">
-              ₹{Math.round(effectiveCostInr)}
+              ₹{rupees(checkoutCostInr)}
             </div>
             <div className="text-[11px] text-white/55">
-              Est. Cost (₹{costPerGramProtein.toFixed(2)}/g)
+              Estimated shop total
             </div>
           </div>
         </div>
+
+        <section aria-label="Grocery cost breakdown" className="mt-4 rounded-2xl border border-white/15 bg-white/5 p-3">
+          <div className="flex flex-wrap justify-between gap-2">
+            <h3 className="font-semibold">What you’ll buy</h3>
+            <p className="text-xs text-white/75">Portion value: ₹{rupees(totalCostInr)}</p>
+          </div>
+          <p className="mt-1 text-xs leading-relaxed text-white/75">
+            Portion value is what the recipe uses, including what you own. Shop total is what you pay for buyable units you still need. Optional items aren’t included.
+          </p>
+          {hasSampleCheckoutPrice && <p className="mt-2 text-xs text-amber-200">Some prices are samples. Enter your local buy size and price before budgeting.</p>}
+          {shoppingItems.length ? (
+            <ul className="mt-2 divide-y divide-white/10">
+              {shoppingItems.map((item) => (
+                <li key={item.ingredientId} className="flex items-start justify-between gap-3 py-2 text-xs">
+                  <div>
+                    <p className="font-medium">{item.ingredient.name}</p>
+                    <p className="text-white/70">Buy {item.unitsToBuy} × {item.packGrams} g · Use {item.rawGrams} g · {rupees(item.gramsLeftOver)} g left</p>
+                    <p className="text-white/55">₹{rupees(item.packPriceInr)} per {item.packGrams} g{item.samplePrice ? ' · sample' : ''}</p>
+                  </div>
+                  <span className="shrink-0 font-semibold">₹{rupees(item.checkoutCostInr)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="mt-2 text-sm text-emerald-200">Nothing to buy if you have enough of the items marked on hand.</p>}
+          <button type="button" onClick={() => { setSelectedRecipeId(null); setActiveTab('pantry'); }} className="mt-1 inline-flex min-h-9 items-center text-xs font-semibold underline">Edit local shop prices</button>
+        </section>
 
         {/* Compact Dark Tag Pills */}
         <div className="mt-4 flex flex-wrap gap-1.5">
@@ -163,7 +227,7 @@ export function TruthCardView() {
                 className="flex w-28 shrink-0 flex-col justify-between rounded-2xl border border-white/12 bg-white/[0.06] p-2.5"
               >
                 <div className="line-clamp-2 text-xs font-semibold leading-snug text-white">
-                  {item.ingredient.name}
+                  {item.ingredient.name}{item.optional ? ' (optional)' : ''}
                 </div>
                 <div className="mt-2 space-y-0.5">
                   <div className="num-mono text-[11px] text-white/60">
@@ -223,7 +287,7 @@ export function TruthCardView() {
               Smart Indian Swaps
             </div>
             {recipe.swaps.map((swap, idx) => {
-              const delta = computeSwapDelta(recipe, swap, state.priceOverrides);
+              const delta = computeSwapDelta(recipe, swap, state.priceOverrides, state.purchaseUnits);
               return (
                 <div
                   key={idx}
@@ -237,7 +301,7 @@ export function TruthCardView() {
                     {delta.proteinDeltaG >= 0 ? '+' : ''}
                     {delta.proteinDeltaG.toFixed(1)}g protein ·{' '}
                     {delta.costDeltaInr >= 0 ? '+₹' : '-₹'}
-                    {Math.abs(Math.round(delta.costDeltaInr))}
+                    {Math.abs(Math.round(delta.costDeltaInr))} portion value
                   </div>
                 </div>
               );

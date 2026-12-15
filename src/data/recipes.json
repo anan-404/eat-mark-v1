@@ -3,7 +3,7 @@
     "id": "soya_bhurji_poha",
     "title": "Soya Keema Poha",
     "subtitle": "High-protein hostel upgrade to regular kanda poha",
-    "slots": ["Breakfast", "Tiffin"],
+    "slots": ["Breakfast"],
     "diet": "veg",
     "jainSafe": true,
     "jainNote": "Skip onion; add extra tomato or capsicum.",
@@ -35,7 +35,7 @@
     "id": "paneer_besan_chilla",
     "title": "Paneer-Stuffed Besan Chilla",
     "subtitle": "Crisp protein-packed savoury crepes without wheat",
-    "slots": ["Breakfast", "Lunch", "Tiffin"],
+    "slots": ["Breakfast", "Lunch"],
     "diet": "veg",
     "jainSafe": true,
     "jainNote": "Skip onion; grate paneer with jeera, dhaniya, and mirch.",
@@ -125,11 +125,11 @@
     "slots": ["Lunch", "Dinner"],
     "diet": "jain",
     "jainSafe": true,
-    "minGear": "full_stove",
+    "minGear": "induction",
     "requiresFridge": true,
     "activeTimeMin": { "beginner": 12, "fast": 7 },
-    "passiveTimeMin": 15,
-    "vessels": ["1 pressure cooker", "1 knife + board"],
+    "passiveTimeMin": 30,
+    "vessels": ["1 lidded pot", "1 knife + board"],
     "ingredients": [
       { "ingredientId": "moong_dal_yellow", "rawGrams": 75, "displayMeasure": "1/3 cup raw" },
       { "ingredientId": "rice_raw", "rawGrams": 50, "displayMeasure": "1/4 cup raw" },
@@ -143,8 +143,8 @@
     ],
     "steps": [
       "Wash moong dal and rice together twice.",
-      "In the cooker, heat ghee, crackle jeera, sauté chopped tomato with haldi and salt for 2 min.",
-      "Add dal, rice, and 3 cups water; pressure cook for 3 whistles (12–15 min).",
+      "In a deep lidded pot or pressure cooker, heat ghee, crackle jeera and soften the chopped tomato with haldi and salt.",
+      "Add dal, rice and about 480 ml water. Cover loosely and simmer until soft, about 25–30 minutes, adding hot water if needed.",
       "Fold in cubed paneer into the hot khichdi, cover 2 min to warm through, and serve."
     ]
   },
@@ -182,7 +182,7 @@
     "id": "egg_curd_rice_bowl",
     "title": "Boiled Egg & Curd Tadka Rice",
     "subtitle": "Zero-effort gut-friendly lunch with 3 eggs",
-    "slots": ["Lunch", "Dinner", "Tiffin"],
+    "slots": ["Lunch", "Dinner"],
     "diet": "egg",
     "jainSafe": false,
     "minGear": "induction",
@@ -264,17 +264,17 @@
       { "fromId": "chicken_breast", "toId": "paneer", "toGrams": 150, "note": "Veg tawa paneer tikka swap" }
     ],
     "steps": [
-      "Cut chicken breast into bite-sized strips; mix with curd, haldi, mirch, and salt. Rest 15 min.",
+      "Cut chicken breast into bite-sized strips; mix with curd, haldi, mirch, and salt. Marinate for 15 min in the fridge.",
       "Start boiling rice in a pot.",
-      "Heat 1 tsp oil in a pan, lay chicken pieces flat, cook 4 min per side until charred and cooked through.",
+      "Heat 1 tsp oil in a pan, lay chicken pieces flat, turn and cook until the thickest piece reaches 74°C (165°F), checked with a food thermometer.",
       "Toss sliced onions in the remaining pan masala for 1 min and serve with rice."
     ]
   },
   {
     "id": "chicken_egg_tiffin_wrap",
     "title": "Chicken & Egg Roti Roll",
-    "subtitle": "Portable 45g protein tiffin for college or office",
-    "slots": ["Lunch", "Tiffin", "Pre/Post Workout"],
+    "subtitle": "A portable chicken and egg roti wrap",
+    "slots": ["Lunch", "Pre/Post Workout"],
     "diet": "non_veg",
     "jainSafe": false,
     "minGear": "induction",
@@ -295,7 +295,7 @@
       { "fromId": "chicken_breast", "toId": "paneer", "toGrams": 120, "note": "Makes an egg-paneer kathi roll" }
     ],
     "steps": [
-      "Pan-sear diced chicken with spices and sliced capsicum in 1 tsp oil for 6–7 min; set aside.",
+      "Pan-sear diced chicken with spices and sliced capsicum in 1 tsp oil until the thickest chicken piece reaches 74°C (165°F); set aside on a clean plate.",
       "Whisk 1 egg with salt, pour onto tawa, and press a warm roti onto it to set (1 min).",
       "Load chicken, capsicum, and raw sliced onion onto the egg side, roll tight, and wrap in foil."
     ]
@@ -324,14 +324,14 @@
     "steps": [
       "Rub rohu pieces with haldi, mirch, and salt; rest 10 min while rice boils.",
       "Heat mustard oil on a tawa until smoking slightly, then lower to medium.",
-      "Shallow-fry fish 4 min per side until crisp and flaky; serve hot with steamed rice."
+      "Shallow-fry fish until the thickest part reaches 63°C (145°F); serve hot with steamed rice."
     ]
   },
   {
     "id": "soya_chicken_keema_bowl",
     "title": "Soya-Chicken Keema Masala",
     "subtitle": "Budget booster: soya doubles volume & pushes ~42g protein",
-    "slots": ["Lunch", "Dinner", "Tiffin"],
+    "slots": ["Lunch", "Dinner"],
     "diet": "non_veg",
     "jainSafe": false,
     "minGear": "induction",
@@ -354,7 +354,7 @@
     "steps": [
       "Soak soya chunks in hot water 10 min, squeeze dry, and mince/chop finely.",
       "Sauté chopped onion in oil 3 min, add tomato and spices, and cook 3 min.",
-      "Add chicken keema and minced soya; stir-fry on medium-high 6–7 min until cooked through. Serve with 2 rotis."
+      "Add chicken keema and minced soya; stir-fry, breaking up the keema, until the chicken mixture reaches 74°C (165°F). Serve with 2 rotis."
     ]
   },
   {
@@ -383,7 +383,7 @@
     "steps": [
       "Heat oil in pressure cooker, crackle jeera, and sauté sliced onion 3 min.",
       "Toss in chicken pieces, curd, and spices; sear 4 min.",
-      "Add washed rice and 1.25 cups water; pressure cook 2 whistles (12–15 min) and let pressure release."
+      "Add washed rice and 1.25 cups water; pressure cook 2 whistles (12–15 min), let the pressure release safely, then verify the chicken reaches 74°C (165°F)."
     ]
   },
   {
@@ -415,11 +415,11 @@
       "Cook prawns 3–4 min until pink and curled; fold in poha, toss 1 min, and serve."
     ]
   },
-  {"id": "air_paneer_tikka", "title": "Paneer Tikka", "subtitle": "Dahi-marinated paneer and capsicum, with browned edges", "slots": ["Snack", "Dinner", "Tiffin"], "diet": "veg", "jainSafe": true, "minGear": "no_cook", "requiresFridge": true, "activeTimeMin": {"beginner": 10, "fast": 7}, "passiveTimeMin": 27, "vessels": ["Air fryer", "Mixing bowl"], "airFryer": {"tempC": 180, "minMinutes": 8, "maxMinutes": 12, "source": "https://nutricookworld.in/blogs/recipes/panner-tikka"}, "ingredients": [{"ingredientId": "paneer", "rawGrams": 100, "displayMeasure": "100 g block"}, {"ingredientId": "capsicum", "rawGrams": 60, "displayMeasure": "about ½ medium"}, {"ingredientId": "curd_toned", "rawGrams": 30, "displayMeasure": "2 tbsp thick dahi"}, {"ingredientId": "cooking_oil", "rawGrams": 4, "displayMeasure": "about 1 tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "mirch, jeera, garam masala, salt"}], "swaps": [], "steps": ["Cut paneer and capsicum into roughly 2 cm pieces. Stir thick dahi, measured oil and the spices together; coat the pieces lightly.", "Rest the coated pieces in the fridge for 15 min. Spread them in one layer, leaving space between pieces.", "Air-fry at 180°C, turning around halfway. Start checking at 8 min and stop when the edges are lightly browned, around 8–12 min."]},
-  {"id": "air_kurkuri_bhindi", "title": "Kurkuri Bhindi", "subtitle": "A thin besan crust that crisps without deep-frying", "slots": ["Lunch", "Dinner", "Snack", "Tiffin"], "diet": "veg", "jainSafe": true, "minGear": "no_cook", "requiresFridge": false, "activeTimeMin": {"beginner": 10, "fast": 7}, "passiveTimeMin": 16, "vessels": ["Air fryer", "Mixing bowl"], "airFryer": {"tempC": 180, "minMinutes": 12, "maxMinutes": 16, "source": "https://easyindiancookbook.com/air-fryer-okra-kurkuri-bhindi/"}, "ingredients": [{"ingredientId": "okra_raw", "rawGrams": 150, "displayMeasure": "about 1½ cups sliced"}, {"ingredientId": "besan", "rawGrams": 12, "displayMeasure": "about 1½ tbsp"}, {"ingredientId": "cooking_oil", "rawGrams": 4, "displayMeasure": "about 1 tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "ajwain, mirch, amchur, salt"}], "swaps": [], "steps": ["Wash the bhindi and dry it completely. Trim the ends, then slice each pod lengthwise into thin strips.", "Toss with the measured oil, then dust lightly with besan and spices. Do not add water.", "Air-fry in a single layer at 180°C for about 12–16 min. Shake after 6 min and remove when crisp and lightly golden."]},
+  {"id": "air_paneer_tikka", "title": "Paneer Tikka", "subtitle": "Dahi-marinated paneer and capsicum, with browned edges", "slots": ["Snack", "Dinner"], "diet": "veg", "jainSafe": true, "minGear": "no_cook", "requiresFridge": true, "activeTimeMin": {"beginner": 10, "fast": 7}, "passiveTimeMin": 27, "vessels": ["Air fryer", "Mixing bowl"], "airFryer": {"tempC": 180, "minMinutes": 8, "maxMinutes": 12, "source": "https://nutricookworld.in/blogs/recipes/panner-tikka"}, "ingredients": [{"ingredientId": "paneer", "rawGrams": 100, "displayMeasure": "100 g block"}, {"ingredientId": "capsicum", "rawGrams": 60, "displayMeasure": "about ½ medium"}, {"ingredientId": "curd_toned", "rawGrams": 30, "displayMeasure": "2 tbsp thick dahi"}, {"ingredientId": "cooking_oil", "rawGrams": 4, "displayMeasure": "about 1 tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "mirch, jeera, garam masala, salt"}], "swaps": [], "steps": ["Cut paneer and capsicum into roughly 2 cm pieces. Stir thick dahi, measured oil and the spices together; coat the pieces lightly.", "Rest the coated pieces in the fridge for 15 min. Spread them in one layer, leaving space between pieces.", "Air-fry at 180°C, turning around halfway. Start checking at 8 min and stop when the edges are lightly browned, around 8–12 min."]},
+  {"id": "air_kurkuri_bhindi", "title": "Kurkuri Bhindi", "subtitle": "A thin besan crust that crisps without deep-frying", "slots": ["Lunch", "Dinner", "Snack"], "diet": "veg", "jainSafe": true, "minGear": "no_cook", "requiresFridge": false, "activeTimeMin": {"beginner": 10, "fast": 7}, "passiveTimeMin": 16, "vessels": ["Air fryer", "Mixing bowl"], "airFryer": {"tempC": 180, "minMinutes": 12, "maxMinutes": 16, "source": "https://easyindiancookbook.com/air-fryer-okra-kurkuri-bhindi/"}, "ingredients": [{"ingredientId": "okra_raw", "rawGrams": 150, "displayMeasure": "about 1½ cups sliced"}, {"ingredientId": "besan", "rawGrams": 12, "displayMeasure": "about 1½ tbsp"}, {"ingredientId": "cooking_oil", "rawGrams": 4, "displayMeasure": "about 1 tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "ajwain, mirch, amchur, salt"}], "swaps": [], "steps": ["Wash the bhindi and dry it completely. Trim the ends, then slice each pod lengthwise into thin strips.", "Toss with the measured oil, then dust lightly with besan and spices. Do not add water.", "Air-fry in a single layer at 180°C for about 12–16 min. Shake after 6 min and remove when crisp and lightly golden."]},
   {"id": "air_jeera_aloo", "title": "Jeera Aloo Wedges", "subtitle": "Cumin-spiced wedges using raw potatoes, no parboiling", "slots": ["Snack", "Lunch", "Dinner"], "diet": "veg", "jainSafe": false, "minGear": "no_cook", "requiresFridge": false, "activeTimeMin": {"beginner": 9, "fast": 6}, "passiveTimeMin": 22, "vessels": ["Air fryer", "Mixing bowl"], "airFryer": {"tempC": 190, "minMinutes": 16, "maxMinutes": 22, "source": "https://ourkitchen.in/air-fryer-cooking-time-chart"}, "ingredients": [{"ingredientId": "potato_raw", "rawGrams": 170, "displayMeasure": "1 medium-large"}, {"ingredientId": "cooking_oil", "rawGrams": 4, "displayMeasure": "about 1 tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "jeera, haldi, mirch, salt"}], "swaps": [], "steps": ["Scrub the potato and cut it into even wedges about 1 cm thick at the widest point. Dry the wedges well.", "Toss with the measured oil and spices, then spread in one layer in the basket.", "Air-fry at 190°C for about 16–22 min, turning halfway. The outside should be golden, not dark brown, and a fork should slide through the centre."]},
-  {"id": "air_achari_gobi", "title": "Achari Gobi Bites", "subtitle": "Cauliflower with mustard, fennel and a little amchur", "slots": ["Snack", "Lunch", "Dinner", "Tiffin"], "diet": "veg", "jainSafe": true, "minGear": "no_cook", "requiresFridge": false, "activeTimeMin": {"beginner": 9, "fast": 6}, "passiveTimeMin": 16, "vessels": ["Air fryer", "Mixing bowl"], "airFryer": {"tempC": 180, "minMinutes": 12, "maxMinutes": 16, "source": "https://www.kannammacooks.com/aloo-gobhi-matar-dry-recipe/"}, "ingredients": [{"ingredientId": "cauliflower_raw", "rawGrams": 170, "displayMeasure": "about 2 cups small florets"}, {"ingredientId": "cooking_oil", "rawGrams": 4, "displayMeasure": "about 1 tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "rai, saunf, amchur, haldi, salt"}], "swaps": [], "steps": ["Cut the gobi into small, even florets. Dry well and lightly crush the mustard and fennel seeds.", "Coat the florets with the measured oil and spices. Arrange them in one layer, with no loose handfuls of seasoning in the basket.", "Air-fry at 180°C for about 12–16 min, shaking halfway. Remove when the tips are golden and the stems are fork-tender."]},
-  {"id": "air_masala_chana", "title": "Crispy Masala Chana", "subtitle": "A quick snack from fully cooked, drained chana", "slots": ["Snack", "Tiffin"], "diet": "veg", "jainSafe": true, "minGear": "no_cook", "requiresFridge": false, "activeTimeMin": {"beginner": 6, "fast": 4}, "passiveTimeMin": 16, "vessels": ["Air fryer", "Mixing bowl"], "airFryer": {"tempC": 190, "minMinutes": 12, "maxMinutes": 16, "source": "https://www.loveandlemons.com/air-fryer-chickpeas/"}, "ingredients": [{"ingredientId": "chickpeas_cooked", "rawGrams": 120, "displayMeasure": "about ¾ cup drained"}, {"ingredientId": "cooking_oil", "rawGrams": 2, "displayMeasure": "about ½ tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "jeera powder, mirch, amchur, salt"}], "swaps": [], "steps": ["Use fully boiled chana or plain canned chickpeas, not dried or just-soaked chana. Drain well and pat dry.", "Toss with the measured oil and air-fry at 190°C for about 12–16 min. Shake the basket halfway.", "Once the chana is golden and crisp, toss with the spices while warm. Cool briefly to crisp further."]},
+  {"id": "air_achari_gobi", "title": "Achari Gobi Bites", "subtitle": "Cauliflower with mustard, fennel and a little amchur", "slots": ["Snack", "Lunch", "Dinner"], "diet": "veg", "jainSafe": true, "minGear": "no_cook", "requiresFridge": false, "activeTimeMin": {"beginner": 9, "fast": 6}, "passiveTimeMin": 16, "vessels": ["Air fryer", "Mixing bowl"], "airFryer": {"tempC": 180, "minMinutes": 12, "maxMinutes": 16, "source": "https://www.kannammacooks.com/aloo-gobhi-matar-dry-recipe/"}, "ingredients": [{"ingredientId": "cauliflower_raw", "rawGrams": 170, "displayMeasure": "about 2 cups small florets"}, {"ingredientId": "cooking_oil", "rawGrams": 4, "displayMeasure": "about 1 tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "rai, saunf, amchur, haldi, salt"}], "swaps": [], "steps": ["Cut the gobi into small, even florets. Dry well and lightly crush the mustard and fennel seeds.", "Coat the florets with the measured oil and spices. Arrange them in one layer, with no loose handfuls of seasoning in the basket.", "Air-fry at 180°C for about 12–16 min, shaking halfway. Remove when the tips are golden and the stems are fork-tender."]},
+  {"id": "air_masala_chana", "title": "Crispy Masala Chana", "subtitle": "A quick snack from fully cooked, drained chana", "slots": ["Snack"], "diet": "veg", "jainSafe": true, "minGear": "no_cook", "requiresFridge": false, "activeTimeMin": {"beginner": 6, "fast": 4}, "passiveTimeMin": 16, "vessels": ["Air fryer", "Mixing bowl"], "airFryer": {"tempC": 190, "minMinutes": 12, "maxMinutes": 16, "source": "https://www.loveandlemons.com/air-fryer-chickpeas/"}, "ingredients": [{"ingredientId": "chickpeas_cooked", "rawGrams": 120, "displayMeasure": "about ¾ cup drained"}, {"ingredientId": "cooking_oil", "rawGrams": 2, "displayMeasure": "about ½ tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "jeera powder, mirch, amchur, salt"}], "swaps": [], "steps": ["Use fully boiled chana or plain canned chickpeas, not dried or just-soaked chana. Drain well and pat dry.", "Toss with the measured oil and air-fry at 190°C for about 12–16 min. Shake the basket halfway.", "Once the chana is golden and crisp, toss with the spices while warm. Cool briefly to crisp further."]},
   {"id": "dinner_lauki_masoor", "title": "Lauki Masoor Khichdi", "subtitle": "Bottle gourd, red dal and rice cooked in one pot", "slots": ["Dinner", "Lunch"], "diet": "veg", "jainSafe": true, "minGear": "induction", "requiresFridge": false, "activeTimeMin": {"beginner": 10, "fast": 6}, "passiveTimeMin": 25, "vessels": ["1 lidded pot or kadhai"], "everydayDinner": true, "ingredients": [{"ingredientId": "lauki_raw", "rawGrams": 160, "displayMeasure": "about 1½ cups, peeled and diced"}, {"ingredientId": "masoor_dal_red", "rawGrams": 55, "displayMeasure": "dry split masoor"}, {"ingredientId": "rice_raw", "rawGrams": 60, "displayMeasure": "dry rice"}, {"ingredientId": "cooking_oil", "rawGrams": 5, "displayMeasure": "about 1 tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "jeera, haldi, salt"}], "swaps": [{"fromId": "lauki_raw", "toId": "cauliflower_raw", "toGrams": 160, "note": "Use small gobi florets instead of lauki. Check they are fork-tender before serving."}], "steps": ["Rinse the dal and rice together. Use fresh, mild-tasting lauki; discard lauki that tastes bitter.", "Warm the oil in a lidded pot, add jeera, then stir in diced lauki, haldi and salt.", "Add the dal, rice and about 420 ml water. Cover and simmer until both the dal and rice are soft, about 20–25 min. Add hot water if it thickens too early."]},
   {"id": "dinner_palak_masoor_roti", "title": "Palak Masoor Dal & Roti", "subtitle": "A simple spinach dal with two fresh rotis", "slots": ["Dinner", "Lunch"], "diet": "veg", "jainSafe": true, "minGear": "induction", "requiresFridge": false, "activeTimeMin": {"beginner": 17, "fast": 13}, "passiveTimeMin": 24, "vessels": ["1 kadai or pot", "1 tawa", "1 mixing bowl"], "everydayDinner": true, "ingredients": [{"ingredientId": "masoor_dal_red", "rawGrams": 65, "displayMeasure": "dry split masoor"}, {"ingredientId": "spinach_raw", "rawGrams": 80, "displayMeasure": "1½ cups chopped"}, {"ingredientId": "atta_roti", "rawGrams": 60, "displayMeasure": "enough for 2 small rotis"}, {"ingredientId": "cooking_oil", "rawGrams": 5, "displayMeasure": "about 1 tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "jeera, haldi, mirch, salt"}], "swaps": [], "steps": ["Rinse split masoor and simmer it with haldi and about 300 ml water until soft, around 18–22 min.", "Stir in washed chopped palak and salt. Simmer until the palak is wilted; finish with jeera and mirch heated briefly in the oil.", "Knead the atta with enough water for a soft dough. Divide into two, roll thin and cook both sides on a hot tawa until speckled and cooked through."]},
   {"id": "dinner_soya_matar_pulao", "title": "Soya Matar Pulao", "subtitle": "Rice, green peas and pantry soya chunks", "slots": ["Dinner", "Lunch"], "diet": "veg", "jainSafe": true, "minGear": "induction", "requiresFridge": false, "activeTimeMin": {"beginner": 12, "fast": 8}, "passiveTimeMin": 25, "vessels": ["1 lidded pot or kadhai"], "everydayDinner": true, "ingredients": [{"ingredientId": "soya_chunks", "rawGrams": 35, "displayMeasure": "dry soya chunks"}, {"ingredientId": "peas_raw", "rawGrams": 65, "displayMeasure": "about ½ cup"}, {"ingredientId": "rice_raw", "rawGrams": 75, "displayMeasure": "dry rice"}, {"ingredientId": "cooking_oil", "rawGrams": 5, "displayMeasure": "about 1 tsp"}, {"ingredientId": "basic_spices", "rawGrams": 3, "displayMeasure": "jeera, haldi, mirch, salt"}], "swaps": [], "steps": ["Rehydrate the soya chunks according to the packet, drain and squeeze, then halve the larger pieces.", "Heat oil and jeera, add peas and soya, and stir for a minute. Add rinsed rice, seasonings and about 185 ml water.", "Simmer covered until the rice and peas are tender, about 15–18 min. Rest covered for 5 min and fluff."]},

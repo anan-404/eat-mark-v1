@@ -1,19 +1,21 @@
-import { Clock, Search, X } from 'lucide-react';
+import { ArrowDown, Clock, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useApp } from '../state/AppContext';
+import { ingredientMatches } from '../utils/ingredientSearch';
 import { INGREDIENTS, INGREDIENT_MAP } from '../utils/nutritionMath';
 
 const quickPicks = ['lauki_raw', 'masoor_dal_red', 'rice_raw', 'moong_dal_yellow', 'spinach_raw', 'tomato', 'paneer', 'atta_roti', 'potato_raw', 'peas_raw', 'capsicum', 'chickpeas_cooked'];
 
-export function PantryFinder() {
+export function PantryFinder({ matchCount, closeCount, onShowMatches }: { matchCount: number; closeCount: number; onShowMatches: () => void }) {
   const { state, toggleOwnedPantry, toggleUseFirstPantry } = useApp();
   const [query, setQuery] = useState('');
+  const [lastAdded, setLastAdded] = useState('');
   const [showAll, setShowAll] = useState(false);
   const owned = useMemo(() => new Set(state.ownedPantryIds), [state.ownedPantryIds]);
   const priority = useMemo(() => new Set(state.useFirstPantryIds), [state.useFirstPantryIds]);
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const unowned = words.length || showAll
-    ? INGREDIENTS.filter((item) => !owned.has(item.id) && words.every((word) => `${item.name} ${item.id.replaceAll('_', ' ')}`.toLowerCase().includes(word)))
+  const searching = Boolean(query.trim());
+  const unowned = searching || showAll
+    ? INGREDIENTS.filter((item) => !owned.has(item.id) && ingredientMatches(item.id, item.name, query))
     : quickPicks.map((id) => INGREDIENT_MAP[id]).filter((item) => item && !owned.has(item.id));
 
   return (
@@ -46,18 +48,22 @@ export function PantryFinder() {
       </label>
       <div className="flex max-h-44 flex-wrap items-start gap-2 overflow-y-auto pb-1">
         {unowned.map((ingredient) => (
-          <button key={ingredient.id} type="button" onClick={() => toggleOwnedPantry(ingredient.id)}
+          <button key={ingredient.id} type="button" onClick={() => { toggleOwnedPantry(ingredient.id); setLastAdded(ingredient.name); setQuery(''); }}
             className="rounded-xl border border-zinc-900/10 bg-zinc-100 px-2.5 py-1.5 text-left text-xs font-semibold hover:bg-zinc-200 dark:border-white/15 dark:bg-white/10 dark:hover:bg-white/20">
             + {ingredient.name}
           </button>
         ))}
-        {!unowned.length && <p className="text-sm text-zinc-600 dark:text-zinc-400">{words.length ? 'No new ingredients match that search.' : 'You’ve added all ingredients in this list.'}</p>}
+        {!unowned.length && <p className="text-sm text-zinc-600 dark:text-zinc-400">{searching ? 'No other ingredients match. Check what you’ve already added or try another name.' : 'You’ve added all ingredients in this list.'}</p>}
       </div>
-      {!words.length && (
+      <p aria-live="polite" className="text-xs text-emerald-800 dark:text-emerald-200">{lastAdded ? `Added ${lastAdded}.` : null}</p>
+      {!searching && (
         <button type="button" aria-expanded={showAll} onClick={() => setShowAll(!showAll)} className="text-sm font-semibold underline underline-offset-4">
           {showAll ? 'Show quick picks' : 'Browse all ingredients'}
         </button>
       )}
+      <button type="button" onClick={onShowMatches} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl bg-emerald-800 px-3 py-2 text-left text-sm font-semibold text-white hover:bg-emerald-900 dark:bg-emerald-200 dark:text-emerald-950">
+        See meal matches <span className="ml-auto text-xs font-normal">{matchCount} ready · {closeCount} close</span><ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0" />
+      </button>
     </section>
   );
 }

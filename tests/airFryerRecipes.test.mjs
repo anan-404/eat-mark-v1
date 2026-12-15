@@ -32,6 +32,6 @@ test('air fryer is opt-in and can use the collection even with no stove', () => 
 });
 
 test('air fryer selection still respects slots, Jain diets and no-fridge profiles', () => {
-  const entries = filterAndSortRecipes(computeStubs, { ...profile, diet: 'jain', hasFridge: false }, 'Tiffin', 'lowest_cost', true);
+  const entries = filterAndSortRecipes(computeStubs, { ...profile, diet: 'jain', hasFridge: false }, 'Snack', 'lowest_cost', true);
   assert.deepEqual(entries.map(({ recipe }) => recipe.id), ['air_kurkuri_bhindi', 'air_achari_gobi', 'air_masala_chana']);
 });
