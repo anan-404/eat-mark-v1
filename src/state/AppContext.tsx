@@ -19,7 +19,7 @@ import {
 
 const STORAGE_KEY = 'ration_v1_state';
 
-export type ActiveTab = 'explorer' | 'loops' | 'setup' | 'pantry';
+export type ActiveTab = 'explorer' | 'loops' | 'setup' | 'pantry' | 'nutrition';
 
 interface PersistedState {
   profile: KitchenProfile;

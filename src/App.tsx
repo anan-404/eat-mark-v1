@@ -3,6 +3,7 @@ import { TopTrackerBar } from './components/TopTrackerBar';
 import { AppProvider, useApp } from './state/AppContext';
 import { KitchenSetupView } from './views/KitchenSetupView';
 import { MealExplorerView } from './views/MealExplorerView';
+import { NutritionReferenceView } from './views/NutritionReferenceView';
 import { PantryPricesView } from './views/PantryPricesView';
 import { TruthCardView } from './views/TruthCardView';
 import { ZeroWasteLoopView } from './views/ZeroWasteLoopView';
@@ -19,6 +20,7 @@ function MainShell() {
         {activeTab === 'loops' && <ZeroWasteLoopView />}
         {activeTab === 'setup' && <KitchenSetupView />}
         {activeTab === 'pantry' && <PantryPricesView />}
+        {activeTab === 'nutrition' && <NutritionReferenceView />}
       </main>
 
       <TruthCardView />

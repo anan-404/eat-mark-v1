@@ -30,3 +30,9 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Nutrition reference in E.A.T.
+
+Open **Nutrition** in the bottom navigation. The guide separates Indian reference-adult values (ICMR–NIN/FSSAI), WHO dietary guidance, and the optional National Academies adult energy estimate. Sources and units are shown in the guide. Calculator entries are not saved and do not change meal logs or goals. The guide is educational; it does not calculate micronutrients for recipes or recommend supplements or weight loss.
+
+With Node 24+, run `node --test tests/energyReference.test.mjs` to check the calculator and input validation.

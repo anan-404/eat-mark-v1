@@ -1,4 +1,4 @@
-﻿import { CalendarRange, IndianRupee, SlidersHorizontal, Utensils } from 'lucide-react';
+﻿import { BookOpen, CalendarRange, IndianRupee, SlidersHorizontal, Utensils } from 'lucide-react';
 import { type ActiveTab, useApp } from '../state/AppContext';
 
 const TABS: { id: ActiveTab; label: string; icon: typeof Utensils }[] = [
@@ -6,6 +6,7 @@ const TABS: { id: ActiveTab; label: string; icon: typeof Utensils }[] = [
   { id: 'loops', label: 'Loop', icon: CalendarRange },
   { id: 'setup', label: 'Kitchen', icon: SlidersHorizontal },
   { id: 'pantry', label: 'Pantry', icon: IndianRupee },
+  { id: 'nutrition', label: 'Nutrition', icon: BookOpen },
 ];
 
 export function BottomNav() {
@@ -15,7 +16,7 @@ export function BottomNav() {
     <div className="pointer-events-none fixed bottom-4 inset-x-0 z-30 px-4">
       <nav
         aria-label="Primary navigation"
-        className="pointer-events-auto mx-auto grid max-w-md grid-cols-4 items-center rounded-[22px] border border-zinc-900/10 bg-white/80 p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.16)] backdrop-blur-2xl dark:border-white/15 dark:bg-zinc-900/75 dark:shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
+        className="pointer-events-auto mx-auto grid max-w-md grid-cols-5 items-center rounded-[22px] border border-zinc-900/10 bg-white/80 p-1.5 shadow-[0_18px_40px_rgba(0,0,0,0.16)] backdrop-blur-2xl dark:border-white/15 dark:bg-zinc-900/75 dark:shadow-[0_20px_50px_rgba(0,0,0,0.65)]"
       >
         {TABS.map(({ id, label, icon: Icon }) => {
           const active = activeTab === id;
