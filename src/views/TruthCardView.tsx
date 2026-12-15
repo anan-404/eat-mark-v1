@@ -22,6 +22,9 @@ export function TruthCardView() {
 
   const { recipe, macros, effectiveCostInr, costPerGramProtein, activeMinutes, items } = computed;
 
+  const oil = items.find((item) => item.ingredientId === 'cooking_oil');
+  const recipeGroup = computedRecipes.filter((item) => Boolean(item.recipe.airFryer) === Boolean(recipe.airFryer));
+  const groupIndex = recipeGroup.findIndex((item) => item.recipe.id === recipe.id);
   const handleLog = () => {
     logMeal(computed);
     setJustLogged(true);
@@ -29,9 +32,9 @@ export function TruthCardView() {
   };
 
   const cycleRecipe = (dir: -1 | 1) => {
-    if (computedRecipes.length <= 1) return;
-    const nextIdx = (currentIdx + dir + computedRecipes.length) % computedRecipes.length;
-    setSelectedRecipeId(computedRecipes[nextIdx].recipe.id);
+    if (recipeGroup.length <= 1) return;
+    const nextIdx = (groupIndex + dir + recipeGroup.length) % recipeGroup.length;
+    setSelectedRecipeId(recipeGroup[nextIdx].recipe.id);
   };
 
   return (
@@ -90,6 +93,17 @@ export function TruthCardView() {
           {recipe.subtitle}
         </p>
 
+        {recipe.airFryer && (
+          <section aria-label="Air fryer settings" className="mt-4 rounded-2xl border border-amber-300/25 bg-amber-300/10 p-3 text-sm">
+            <p className="font-semibold text-amber-200">
+              {recipe.airFryer.tempC}°C · {recipe.airFryer.minMinutes}–{recipe.airFryer.maxMinutes} min
+              {oil && ` · ${oil.displayMeasure} added oil`}
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-white/75">Amounts and estimates are for the whole recipe. Start checking at the shorter time because air fryers vary.</p>
+            <a href={recipe.airFryer.source} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-xs text-amber-200 underline underline-offset-2">Cooking reference</a>
+          </section>
+        )}
+
         {/* 3 Clean Stat Columns (no box borders) */}
         <div className="mt-5 grid grid-cols-3 gap-4 border-y border-white/10 py-3.5">
           <div>
@@ -137,7 +151,7 @@ export function TruthCardView() {
         {/* Horizontal Rounded-Square Ingredient Strip */}
         <div className="mt-5">
           <div className="mb-2 flex items-center justify-between text-[11px] text-white/55">
-            <span className="uppercase tracking-wider">Raw Ingredients ({items.length})</span>
+            <span className="uppercase tracking-wider">{recipe.airFryer ? 'Ingredients' : 'Raw Ingredients'} ({items.length})</span>
             {state.pantryMode && (
               <span className="text-emerald-400">Pantry Mode ON</span>
             )}
@@ -174,7 +188,7 @@ export function TruthCardView() {
         </div>
 
         {/* Circular Prev / Next Recipe Switcher */}
-        {computedRecipes.length > 1 && (
+        {recipeGroup.length > 1 && (
           <div className="mt-4 flex items-center justify-center gap-3">
             <button
               type="button"

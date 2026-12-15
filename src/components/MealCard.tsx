@@ -29,6 +29,7 @@ export function MealCard({ item }: { item: ComputedRecipe }) {
   const [justLogged, setJustLogged] = useState(false);
 
   const { recipe, macros, effectiveCostInr, costPerGramProtein, activeMinutes } = item;
+  const oilText = item.items.find((ingredient) => ingredient.ingredientId === 'cooking_oil')?.displayMeasure;
   const backdrop = DIET_BACKDROPS[recipe.diet] || DIET_BACKDROPS.veg;
   const glow = DIET_GLOW[recipe.diet] || DIET_GLOW.veg;
 
@@ -103,6 +104,12 @@ export function MealCard({ item }: { item: ComputedRecipe }) {
           {recipe.subtitle}
         </p>
       </div>
+
+      {recipe.airFryer && (
+        <p className="relative mt-3 text-xs font-semibold text-amber-200">
+          Air fryer · {recipe.airFryer.tempC}°C · {recipe.airFryer.minMinutes}–{recipe.airFryer.maxMinutes} min · {oilText} oil
+        </p>
+      )}
 
       {/* Bottom Coral Cost Pill + Inline Stats */}
       <div className="relative mt-4 flex flex-wrap items-center justify-between gap-2 pt-1">

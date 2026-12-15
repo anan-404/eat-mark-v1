@@ -390,5 +390,9 @@
     "isPerishable": false,
     "isPantryStaple": true,
     "householdUnit": "to taste ≈ 5g"
-  }
+  },
+  {"id": "okra_raw", "name": "Bhindi (okra)", "category": "veg", "dietTags": ["veg", "egg", "non_veg", "jain"], "macrosPer100g": {"protein": 1.93, "carbs": 7.45, "fat": 0.19, "kcal": 33}, "defaultPriceInr": 28, "priceUnitGrams": 250, "packSizeGrams": 250, "packLabel": "250g", "isPerishable": true, "isPantryStaple": false, "householdUnit": "weigh in grams"},
+  {"id": "potato_raw", "name": "Aloo (potato)", "category": "veg", "dietTags": ["veg", "egg", "non_veg"], "macrosPer100g": {"protein": 2.05, "carbs": 17.49, "fat": 0.09, "kcal": 77}, "defaultPriceInr": 30, "priceUnitGrams": 1000, "packSizeGrams": 1000, "packLabel": "1000g", "isPerishable": true, "isPantryStaple": false, "householdUnit": "weigh in grams"},
+  {"id": "cauliflower_raw", "name": "Gobi (cauliflower)", "category": "veg", "dietTags": ["veg", "egg", "non_veg", "jain"], "macrosPer100g": {"protein": 1.92, "carbs": 4.97, "fat": 0.28, "kcal": 25}, "defaultPriceInr": 30, "priceUnitGrams": 500, "packSizeGrams": 500, "packLabel": "500g", "isPerishable": true, "isPantryStaple": false, "householdUnit": "weigh in grams"},
+  {"id": "chickpeas_cooked", "name": "Chana, cooked and drained", "category": "protein", "dietTags": ["veg", "egg", "non_veg", "jain"], "macrosPer100g": {"protein": 8.86, "carbs": 27.42, "fat": 2.59, "kcal": 164}, "defaultPriceInr": 35, "priceUnitGrams": 250, "packSizeGrams": 250, "packLabel": "250g", "isPerishable": true, "isPantryStaple": false, "householdUnit": "weigh in grams"}
 ]

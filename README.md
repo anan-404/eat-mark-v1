@@ -36,3 +36,5 @@ See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rule
 Open **Nutrition** in the bottom navigation. The guide separates Indian reference-adult values (ICMR–NIN/FSSAI), WHO dietary guidance, and the optional National Academies adult energy estimate. Sources and units are shown in the guide. Calculator entries are not saved and do not change meal logs or goals. The guide is educational; it does not calculate micronutrients for recipes or recommend supplements or weight loss.
 
 With Node 24+, run `node --test tests/energyReference.test.mjs` to check the calculator and input validation.
+
+**Meals → Low-oil air fryer** opens the separate air fryer collection. These recipes use up to one teaspoon of added oil each and provide temperature, a time range, and what to look for when the food is done. Existing diet and fridge filters still apply. Run `node --test tests/*.test.mjs` for nutrition and recipe checks.

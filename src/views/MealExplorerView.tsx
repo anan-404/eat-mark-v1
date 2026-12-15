@@ -1,4 +1,4 @@
-﻿import { ArrowUpDown, Check, SlidersHorizontal } from 'lucide-react';
+﻿import { ArrowUpDown, Check, Fan, SlidersHorizontal } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { MealCard } from '../components/MealCard';
 import { useApp } from '../state/AppContext';
@@ -11,6 +11,7 @@ const SLOTS: (MealSlot | 'All')[] = [
   'Lunch',
   'Dinner',
   'Tiffin',
+  'Snack',
   'Pre/Post Workout',
   'No-Cook',
 ];
@@ -40,12 +41,13 @@ export function MealExplorerView() {
     setActiveTab,
   } = useApp();
   const [selectedSlot, setSelectedSlot] = useState<MealSlot | 'All'>('All');
+  const [airFryerOnly, setAirFryerOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('cost_per_protein');
   const [loggedStapleId, setLoggedStapleId] = useState<string | null>(null);
 
   const meals = useMemo(
-    () => filterAndSortRecipes(computedRecipes, state.profile, selectedSlot, sortBy),
-    [computedRecipes, state.profile, selectedSlot, sortBy]
+    () => filterAndSortRecipes(computedRecipes, state.profile, selectedSlot, sortBy, airFryerOnly),
+    [computedRecipes, state.profile, selectedSlot, sortBy, airFryerOnly]
   );
 
   const handleStapleTap = (staple: (typeof quickStaples)[number]) => {
@@ -120,7 +122,7 @@ export function MealExplorerView() {
           </h1>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             <span className="capitalize">{state.profile.diet.replace('_', '-')}</span> ·{' '}
-            {state.profile.gear.replace('_', ' ')}
+            {airFryerOnly ? 'air fryer' : state.profile.gear.replace('_', ' ')}
             {!state.profile.hasFridge && ' · No fridge'}
           </p>
         </div>
@@ -141,14 +143,38 @@ export function MealExplorerView() {
         </div>
       </div>
 
+      <div>
+        <button
+          type="button"
+          aria-pressed={airFryerOnly}
+          onClick={() => {
+            setAirFryerOnly(!airFryerOnly);
+            setSelectedSlot('All');
+          }}
+          className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm font-semibold ${
+            airFryerOnly
+              ? 'border-emerald-600/50 bg-emerald-100 text-emerald-950 dark:bg-emerald-950 dark:text-emerald-100'
+              : 'border-zinc-900/15 bg-white/70 text-zinc-800 dark:border-white/15 dark:bg-white/5 dark:text-zinc-100'
+          }`}
+        >
+          <Fan aria-hidden="true" className="h-4 w-4" /> Low-oil air fryer
+        </button>
+        {airFryerOnly && (
+          <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400">
+            Up to 1 tsp of added oil per recipe. These recipes need an air fryer, not a stove.
+          </p>
+        )}
+      </div>
+
       {/* Slot Tabs */}
       <div className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1">
-        {SLOTS.map((slot) => {
+        {SLOTS.filter((slot) => airFryerOnly ? !['Breakfast', 'No-Cook', 'Pre/Post Workout'].includes(slot) : slot !== 'Snack').map((slot) => {
           const active = selectedSlot === slot;
           return (
             <button
               key={slot}
               type="button"
+              aria-pressed={active}
               onClick={() => setSelectedSlot(slot)}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                 active
@@ -166,10 +192,12 @@ export function MealExplorerView() {
       {meals.length === 0 ? (
         <div className="rounded-[22px] border border-dashed border-zinc-900/20 bg-white/60 p-6 text-center dark:border-white/15 dark:bg-white/[0.03]">
           <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-            No seeded meals match this filter combination.
+            No meals match these filters.
           </p>
           <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-            Try switching slot to &ldquo;All&rdquo; or adjusting your kitchen gear/fridge setup.
+            {airFryerOnly
+              ? 'Try All or check your diet and fridge settings.'
+              : 'Try All or check your kitchen setup.'}
           </p>
           <button
             type="button"

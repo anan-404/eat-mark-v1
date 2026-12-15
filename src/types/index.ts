@@ -6,6 +6,7 @@ export type MealSlot =
   | 'Lunch'
   | 'Dinner'
   | 'Tiffin'
+  | 'Snack'
   | 'Pre/Post Workout'
   | 'No-Cook';
 
@@ -64,6 +65,7 @@ export interface Recipe {
   jainNote?: string;
   minGear: GearLevel;
   requiresFridge: boolean;
+  airFryer?: { tempC: number; minMinutes: number; maxMinutes: number; source: string };
   activeTimeMin: {
     beginner: number;
     fast: number;

@@ -36,9 +36,11 @@ export function filterAndSortRecipes(
   computedRecipes: ComputedRecipe[],
   profile: KitchenProfile,
   selectedSlot: MealSlot | 'All',
-  sortBy: SortOption
+  sortBy: SortOption,
+  airFryerOnly = false
 ): ComputedRecipe[] {
   const filtered = computedRecipes.filter(({ recipe }) => {
+    if (Boolean(recipe.airFryer) !== airFryerOnly) return false;
     if (!isDietCompatible(recipe.diet, recipe.jainSafe, profile.diet)) {
       return false;
     }
